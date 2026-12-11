@@ -2,209 +2,337 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LAIRE Service Menu</title>
 <meta name="description" content="Every LAIRE marketing and HubSpot service, with Delivery Points.">
+<meta name="theme-color" content="#3d3642">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #14213d;
-    --ink-2: #3d4a66;
-    --muted: #6b7690;
-    --line: #e3e7ef;
-    --bg: #f6f7fb;
-    --card: #ffffff;
-    --accent: #ff9900;
-    --accent-ink: #8a4f00;
-    --accent-soft: #fff3e0;
-    --good: #1f7a4d;
-    --radius: 12px;
+    color-scheme: dark;
+    --bg: #3d3642;
+    --bg-deep: #1d1c1d;
+    --surface: rgba(29, 28, 29, .55);
+    --surface-2: rgba(255, 255, 255, .04);
+    --coral: #ff8b71;
+    --teal: #81b5c6;
+    --olive: #b4bb65;
+    --text: #fff;
+    --muted: hsla(0, 0%, 100%, .64);
+    --faint: hsla(0, 0%, 100%, .4);
+    --border: hsla(0, 0%, 100%, .1);
+    --border-subtle: hsla(0, 0%, 100%, .06);
+    --font-display: Montserrat, "Helvetica Neue", Arial, sans-serif;
+    --font-body: Lato, "Helvetica Neue", Arial, sans-serif;
+    --radius: 14px;
+    --pill: 50px;
+    --container: 1200px;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 150px; }
   body {
-    font-family: Lato, system-ui, -apple-system, "Segoe UI", sans-serif;
-    color: var(--ink);
-    background: var(--bg);
-    line-height: 1.5;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+    background:
+      radial-gradient(ellipse 60% 50% at 12% 10%, rgba(255,139,113,.28) 0, transparent 70%),
+      radial-gradient(ellipse 55% 55% at 92% 30%, rgba(129,181,198,.24) 0, transparent 70%),
+      radial-gradient(ellipse 60% 45% at 50% 105%, rgba(180,187,101,.2) 0, transparent 70%),
+      linear-gradient(160deg, #454252 0, #3d3642 55%, #2f2a33 100%);
+    background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  a { color: inherit; }
-  button { font: inherit; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
 
-  /* Header */
-  header.top {
-    background: var(--ink);
-    color: #fff;
-    padding: 40px 24px 28px;
+  #particles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  header, main, footer, .bar { position: relative; z-index: 1; }
+
+  .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+  .eyebrow {
+    margin: 0; color: var(--teal); font-family: var(--font-display); font-size: 13px;
+    font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
   }
-  .wrap { max-width: 1180px; margin: 0 auto; }
-  .brand { font-weight: 900; letter-spacing: 0.18em; font-size: 14px; opacity: 0.85; }
-  .brand b { color: var(--accent); }
-  h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; margin: 10px 0 8px; line-height: 1.1; }
-  .lede { max-width: 680px; color: #c9d1e3; margin: 0; font-size: 17px; }
-  .dp-note { margin-top: 14px; font-size: 14px; color: #c9d1e3; }
-  .dp-note strong { color: #fff; }
 
-  /* Controls */
-  .controls {
+  /* Hero */
+  .hero { padding: 34px 0 40px; }
+  .logo { display: inline-flex; color: #fff; }
+  .logo svg { height: 30px; width: auto; display: block; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: end; margin-top: 64px; }
+  h1 {
+    margin: 12px 0 18px; font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(40px, 6.2vw, 76px); line-height: 1.02; letter-spacing: 0;
+  }
+  h1 em { font-style: normal; color: var(--coral); }
+  .lede { margin: 0; color: var(--muted); font-size: 18px; max-width: 560px; }
+  .how {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px 24px; backdrop-filter: blur(18px);
+  }
+  .how h2 { margin: 0 0 12px; font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
+  .how ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: s; }
+  .how li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; color: var(--muted); font-size: 15px; counter-increment: s; }
+  .how li::before {
+    content: counter(s, decimal-leading-zero); font-family: var(--font-display); font-weight: 800;
+    color: var(--coral); font-size: 14px; padding-top: 1px;
+  }
+  .how strong { color: #fff; }
+
+  /* Sticky bar */
+  .bar {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(246,247,251,0.96);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--line);
+    background: rgba(45, 40, 50, .78); backdrop-filter: blur(18px) saturate(140%);
+    border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border);
   }
-  .controls .wrap { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 24px; }
-  .seg { display: inline-flex; background: #e9ecf3; border-radius: 999px; padding: 3px; }
-  .seg button {
-    border: 0; background: transparent; padding: 7px 16px; border-radius: 999px;
-    color: var(--ink-2); font-weight: 700; font-size: 14px;
+  .bar-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 24px; max-width: var(--container); margin: 0 auto; }
+  .tabs { display: inline-flex; gap: 2px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--pill); padding: 3px; }
+  .tabs button, .seg button {
+    border: 0; background: transparent; padding: 8px 16px; border-radius: var(--pill);
+    font-family: var(--font-display); font-weight: 700; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); transition: background .2s, color .2s;
   }
-  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(20,33,61,0.15); }
+  .tabs button[aria-selected="true"], .seg button[aria-pressed="true"] { background: var(--coral); color: var(--bg-deep); }
+  .tabs button:hover, .seg button:hover { color: #fff; }
+  .tabs button[aria-selected="true"]:hover, .seg button[aria-pressed="true"]:hover { color: var(--bg-deep); }
   .search {
-    flex: 1 1 240px; min-width: 200px;
-    border: 1px solid var(--line); background: #fff; border-radius: 999px;
-    padding: 9px 16px; font: inherit; font-size: 15px; color: var(--ink);
+    flex: 1 1 220px; min-width: 180px; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--pill); padding: 10px 18px; color: #fff; font: inherit; font-size: 15px;
   }
-  .search:focus, .seg button:focus-visible, .chip:focus-visible, .add:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .view-label { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
-
-  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 0 24px 12px; max-width: 1180px; margin: 0 auto; scrollbar-width: thin; }
+  .search::placeholder { color: var(--faint); }
+  .search:focus { outline: none; border-color: var(--coral); background: hsla(0,0%,100%,.07); }
+  .seg { display: inline-flex; gap: 2px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--pill); padding: 3px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 0 24px 12px; max-width: var(--container); margin: 0 auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
   .chip {
-    flex: none; border: 1px solid var(--line); background: #fff; color: var(--ink-2);
-    padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap;
+    flex: none; border: 1px solid var(--border); background: var(--surface-2); color: hsla(0,0%,100%,.78);
+    padding: 6px 13px; border-radius: var(--pill); font-size: 12.5px; white-space: nowrap; transition: border-color .2s, color .2s;
   }
-  .chip:hover { border-color: var(--ink-2); }
+  .chip:hover { border-color: var(--coral); color: #fff; }
 
-  /* Sections */
-  main .wrap { padding: 8px 24px 120px; }
-  section.cat { padding-top: 28px; scroll-margin-top: 120px; }
-  .cat-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
-  .cat-head h2 { font-size: 22px; font-weight: 900; margin: 0; }
-  .cat-count { font-size: 13px; color: var(--muted); font-weight: 700; }
-  .cat-blurb { color: var(--ink-2); margin: 0 0 14px; }
-  .sub { font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 18px 0 8px; }
+  /* Menu sections */
+  main { padding: 20px 0 140px; }
+  .course { padding-top: 48px; }
+  .course-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+  .course-num { font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: .2em; color: var(--coral); }
+  .course h2 {
+    margin: 4px 0 6px; font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(26px, 3.4vw, 40px); line-height: 1.08;
+  }
+  .course-blurb { margin: 0; color: var(--muted); max-width: 640px; }
+  .course-count { color: var(--faint); font-family: var(--font-display); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-  .grid.tight { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px;
-    transition: border-color .15s, box-shadow .15s;
+  .board {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    backdrop-filter: blur(18px); padding: 8px 28px;
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px;
+    position: relative; overflow: hidden;
   }
-  .card:hover { border-color: #c8cfdd; box-shadow: 0 2px 10px rgba(20,33,61,0.06); }
-  .card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-  .card-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-  .card h3 { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.3; }
-  .card p { margin: 0; color: var(--ink-2); font-size: 14px; }
-  .dp {
-    flex: none; font-weight: 900; font-size: 13px; color: var(--accent-ink);
-    background: var(--accent-soft); border-radius: 8px; padding: 3px 8px; white-space: nowrap;
+  .board::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+    background: linear-gradient(90deg, var(--coral), var(--teal) 55%, var(--olive));
+    opacity: .85;
   }
-  .dp.quote { color: var(--ink-2); background: #eef1f6; }
-  .meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
-  .meta span { background: #f1f3f8; border-radius: 6px; padding: 2px 7px; }
-  .meta .lvl-Advanced { color: #9b2c2c; background: #fdecec; }
-  .meta .lvl-Intermediate { color: #8a4f00; background: var(--accent-soft); }
-  .meta .lvl-Basic { color: var(--good); background: #e7f5ee; }
-  details.steps { font-size: 13px; color: var(--ink-2); }
-  details.steps summary { cursor: pointer; font-weight: 700; color: var(--ink); }
-  details.steps ol { margin: 6px 0 0; padding-left: 20px; }
-  .card-foot { margin-top: auto; display: flex; justify-content: flex-end; }
+  .sub-head {
+    grid-column: 1 / -1; margin: 18px 0 2px; font-family: var(--font-display); font-weight: 700;
+    font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--teal);
+  }
+  .dish { padding: 16px 0; border-bottom: 1px dashed var(--border); position: relative; }
+  .dish-line { display: flex; align-items: baseline; gap: 10px; }
+  .dish-name { font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1.3; }
+  .leader { flex: 1; border-bottom: 2px dotted hsla(0,0%,100%,.22); transform: translateY(-4px); min-width: 20px; }
+  .price { font-family: var(--font-display); font-weight: 800; font-size: 16px; color: var(--coral); white-space: nowrap; }
+  .price small { font-size: 11px; letter-spacing: .1em; margin-left: 3px; color: var(--muted); font-weight: 700; }
+  .price.quote { color: var(--teal); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .dish-desc { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; max-width: 46ch; }
+  .dish-foot { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11.5px; padding: 2px 9px; border-radius: var(--pill); border: 1px solid var(--border);
+    color: var(--muted); background: var(--surface-2);
+  }
+  .tag.lvl-Basic { color: var(--olive); border-color: rgba(180,187,101,.35); }
+  .tag.lvl-Intermediate { color: var(--teal); border-color: rgba(129,181,198,.35); }
+  .tag.lvl-Advanced { color: var(--coral); border-color: rgba(255,139,113,.4); }
   .add {
-    border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px;
-    padding: 5px 12px; font-size: 13px; font-weight: 700;
+    margin-left: auto; border: 1px solid var(--border); background: transparent; border-radius: var(--pill);
+    padding: 4px 12px; font-family: var(--font-display); font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); transition: all .2s;
   }
-  .add:hover { border-color: var(--ink); }
-  .card.selected .add { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .card.mini { padding: 12px 14px; gap: 6px; }
-  .card.mini h3 { font-size: 14px; }
+  .add:hover { border-color: var(--coral); color: #fff; }
+  .dish.selected .add { background: var(--coral); border-color: var(--coral); color: var(--bg-deep); }
+  .dish.selected .dish-name { color: var(--coral); }
+  details.steps { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+  details.steps summary { cursor: pointer; list-style: none; font-family: var(--font-display); font-weight: 700; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+  details.steps summary::-webkit-details-marker { display: none; }
+  details.steps summary::after { content: " +"; color: var(--coral); }
+  details.steps[open] summary::after { content: " -"; }
+  details.steps ol { margin: 6px 0 0; padding-left: 20px; }
+  .internal-only { display: none !important; }
+  body.internal .internal-only { display: revert !important; }
+  body.internal .tag.internal-only { display: inline-block !important; }
+  body.internal details.internal-only { display: block !important; }
 
-  .internal-only { display: none; }
-  body.internal .internal-only { display: revert; }
-  body.internal details.internal-only { display: block; }
-  body.internal .meta.internal-only { display: flex; }
+  /* Table */
+  .table-wrap {
+    margin-top: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    backdrop-filter: blur(18px); overflow: auto;
+  }
+  .table-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+  .table-tools .count { color: var(--muted); font-size: 14px; }
+  .btn {
+    border: 0; background: var(--coral); color: var(--bg-deep); border-radius: var(--pill); padding: 9px 18px;
+    font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+    box-shadow: 0 0 24px rgba(255,139,113,.35);
+  }
+  .btn.ghost { background: transparent; color: #fff; border: 1px solid hsla(0,0%,100%,.28); box-shadow: none; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  thead th {
+    position: sticky; top: 0; background: #332e38; text-align: left; padding: 12px 16px;
+    font-family: var(--font-display); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal);
+    border-bottom: 1px solid var(--border); cursor: pointer; white-space: nowrap; user-select: none;
+  }
+  thead th[aria-sort="ascending"]::after { content: " \2191"; color: var(--coral); }
+  thead th[aria-sort="descending"]::after { content: " \2193"; color: var(--coral); }
+  tbody td { padding: 11px 16px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; color: hsla(0,0%,100%,.86); }
+  tbody tr:hover td { background: hsla(0,0%,100%,.03); }
+  td.num { font-family: var(--font-display); font-weight: 800; color: var(--coral); white-space: nowrap; }
+  td.svc { font-weight: 700; color: #fff; }
+  td.muted { color: var(--muted); }
 
-  .empty { color: var(--muted); padding: 40px 0; text-align: center; display: none; }
+  .empty { display: none; text-align: center; color: var(--muted); padding: 60px 0; }
 
   /* Plan tray */
   .tray {
-    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%) translateY(140%);
-    width: min(720px, calc(100% - 24px)); background: var(--ink); color: #fff;
-    border-radius: 14px; box-shadow: 0 10px 30px rgba(20,33,61,0.35);
-    transition: transform .2s ease; z-index: 30;
+    position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 160%); z-index: 30;
+    width: min(760px, calc(100% - 24px));
+    background: rgba(29,28,29,.9); backdrop-filter: blur(22px) saturate(140%);
+    border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 24px 70px rgba(0,0,0,.55);
+    transition: transform .35s cubic-bezier(.16,1,.3,1);
   }
-  .tray.show { transform: translateX(-50%) translateY(0); }
+  .tray.show { transform: translate(-50%, 0); }
   .tray-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
-  .tray-total { font-weight: 900; font-size: 18px; }
-  .tray-total small { font-weight: 400; font-size: 13px; color: #c9d1e3; margin-left: 6px; }
+  .tray-total { font-family: var(--font-display); font-weight: 800; font-size: 22px; color: var(--coral); }
+  .tray-total small { font-family: var(--font-body); font-weight: 400; font-size: 13px; color: var(--muted); margin-left: 8px; }
   .tray-bar .grow { flex: 1; }
-  .tray button { border: 0; border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: 13px; }
-  .tray .ghost { background: transparent; color: #c9d1e3; }
-  .tray .solid { background: var(--accent); color: #fff; }
-  .tray-list { display: none; max-height: 40vh; overflow: auto; border-top: 1px solid rgba(255,255,255,0.12); padding: 8px 16px 12px; font-size: 14px; }
+  .tray .link { background: none; border: 0; color: var(--muted); font-family: var(--font-display); font-weight: 700; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+  .tray .link:hover { color: #fff; }
+  .tray-list { display: none; max-height: 40vh; overflow: auto; border-top: 1px solid var(--border); padding: 8px 16px 14px; }
   .tray.open .tray-list { display: block; }
-  .tray-list li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
   .tray-list ul { list-style: none; margin: 0; padding: 0; }
-  .tray-list .x { background: transparent; color: #c9d1e3; padding: 0 4px; }
+  .tray-list li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--border-subtle); font-size: 14px; }
+  .tray-list li span.g { color: var(--faint); font-size: 12.5px; margin-left: 6px; }
+  .tray-list .x { background: none; border: 0; color: var(--faint); margin-left: 8px; }
+  .tray-list .x:hover { color: var(--coral); }
 
-  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 24px 40px; }
+  footer { padding: 30px 0 50px; color: var(--faint); font-size: 13px; text-align: center; }
 
+  @keyframes enter { from { opacity: 0; transform: translateY(22px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+  .enter { animation: enter .9s cubic-bezier(.16,1,.3,1) both; }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; margin-top: 40px; }
+    .board { grid-template-columns: 1fr; padding: 6px 18px; }
+  }
   @media (max-width: 600px) {
-    header.top { padding: 28px 18px 22px; }
-    .controls .wrap, main .wrap { padding-left: 16px; padding-right: 16px; }
+    .container, .bar-row { padding-left: 16px; padding-right: 16px; }
     .chips { padding-left: 16px; padding-right: 16px; }
+    .tabs button, .seg button { padding: 7px 10px; font-size: 10.5px; }
+    .bar-row { gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+    .search { order: 3; flex-basis: 100%; padding: 8px 14px; }
+    .seg { margin-left: auto; }
+    .chips { padding-bottom: 10px; }
+    .tray-bar { gap: 8px; padding: 10px 12px; }
+    .tray-total { font-size: 19px; white-space: nowrap; }
+    .tray-total small { display: none; }
+    .tray .link, .tray .btn { white-space: nowrap; }
+    .tray .btn { padding: 8px 12px; }
+    .hero-grid { margin-top: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
   }
   @media print {
-    .controls, .tray, .add { display: none !important; }
-    body { background: #fff; }
-    .card { break-inside: avoid; }
+    #particles, .bar, .tray, .add { display: none !important; }
+    body { background: #fff; color: #000; }
   }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand"><b>LAIRE</b> SERVICE MENU</div>
-    <h1>What we do, and what it costs</h1>
-    <p class="lede">Every marketing and HubSpot service we offer, in one place. Pick what you need, see the total, and bring it to your next call.</p>
-    <p class="dp-note"><strong>DP = Delivery Points.</strong> Each service has a set DP value. Your plan includes a monthly DP budget, and you spend it on any mix of services below.</p>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="container">
+    <a class="logo" href="https://laire.ai/" aria-label="LAIRE">
+      <svg width="102" height="36" viewBox="0 0 102 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M34.3884 28.8822H31.4473L37.5061 19.709L40.0094 28.8822H37.395C37.2185 28.1796 36.7218 26.2188 36.5714 25.5391C36.163 26.1959 34.8198 28.2221 34.3884 28.8822Z" fill="currentColor"/>
+        <path d="M9.0918 7.95801H11.8369V26.3959H21.7192V28.8828H9.0918V7.95801Z" fill="currentColor"/>
+        <path d="M50.2246 7.95801H52.9697V28.873H50.2246V7.95801Z" fill="currentColor"/>
+        <path d="M68.9133 19.662C69.7629 19.5346 70.5767 19.2405 71.312 18.796C73.0244 17.7634 74.0505 15.8908 73.9982 13.8941C74.057 11.8451 72.9329 9.94309 71.1093 9.00845C69.4035 8.05421 67.3806 7.96924 65.2727 7.96924H59.6191V28.8843H62.3773C62.3773 27.0803 62.3577 25.2732 62.3773 23.4692L62.4002 20.7862C62.4002 20.5902 62.4002 20.3941 62.4002 20.1947C62.4165 17.7634 62.3773 15.332 62.3773 12.9006V10.4431H65.093C67.1159 10.4431 68.4459 10.5313 69.5734 11.1359C70.6649 11.7209 71.3283 12.8745 71.2793 14.113C71.325 15.1359 70.861 16.1163 70.0374 16.7274C69.0832 17.4496 67.7825 17.6817 65.9329 17.6817H63.8577C63.8577 18.4366 63.8937 19.1849 63.8871 19.9366H65.9329L72.3185 28.8941H75.642L68.9133 19.662Z" fill="currentColor"/>
+        <path d="M82.9984 26.3943C82.9984 26.3943 82.9984 20.1133 82.9984 19.574C82.9984 17.2276 82.9984 14.8812 82.9984 12.5316V10.4401H92.3317V7.95312H80.2402V28.8682H92.5801V26.3812L82.9984 26.3943Z" fill="currentColor"/>
+        <path d="M91.1767 17.667H84.4414V20.0657H91.1767V17.667Z" fill="currentColor"/>
+        <path d="M101.222 36H0V0H101.222V36ZM1.96078 34.0392H99.2614V1.96078H1.96078V34.0392Z" fill="currentColor"/>
+        <path d="M39.5013 7.95801L25.6777 28.873H28.596C29.5764 27.373 37.6189 15.2815 38.5732 13.7783C38.9196 15.3306 41.9784 27.2717 42.3836 28.873H45.2169L39.5013 7.95801Z" fill="currentColor"/>
+      </svg>
+    </a>
+    <div class="hero-grid">
+      <div class="enter">
+        <p class="eyebrow">Marketing and HubSpot services</p>
+        <h1>The LAIRE <em>Menu</em></h1>
+        <p class="lede">Everything we make, run and fix for your marketing and your HubSpot portal. Every item has a set price in Delivery Points, so you can build your plan like an order.</p>
+      </div>
+      <aside class="how enter" style="animation-delay:.12s">
+        <h2>How it works</h2>
+        <ol>
+          <li><span>Your plan comes with a monthly budget of <strong>Delivery Points (DP)</strong>.</span></li>
+          <li><span>Every service below has a set DP price.</span></li>
+          <li><span>Mix and match any services up to your budget. Hit <strong>Add</strong> to build a plan and see the total.</span></li>
+        </ol>
+      </aside>
+    </div>
   </div>
 </header>
 
-<div class="controls">
-  <div class="wrap">
-    <div class="seg" role="group" aria-label="Catalog">
-      <button type="button" data-tab="marketing" aria-pressed="true">Marketing Services</button>
-      <button type="button" data-tab="hubspot" aria-pressed="false">HubSpot Services</button>
+<div class="bar">
+  <div class="bar-row">
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button type="button" role="tab" data-tab="marketing" aria-selected="true">Marketing</button>
+      <button type="button" role="tab" data-tab="hubspot" aria-selected="false">HubSpot</button>
+      <button type="button" role="tab" data-tab="table" aria-selected="false">Table</button>
     </div>
-    <input class="search" type="search" placeholder="Search services, e.g. blog, nurture, Salesforce" aria-label="Search services">
-    <span class="view-label">View</span>
-    <div class="seg" role="group" aria-label="View">
+    <input class="search" type="search" placeholder="Search: blog, nurture, Salesforce..." aria-label="Search services">
+    <div class="seg" role="group" aria-label="Detail level">
       <button type="button" data-view="client" aria-pressed="true">Client</button>
       <button type="button" data-view="internal" aria-pressed="false">Internal</button>
     </div>
   </div>
-  <nav class="chips" aria-label="Categories"></nav>
+  <nav class="chips" aria-label="Sections"></nav>
 </div>
 
 <main>
-  <div class="wrap">
+  <div class="container">
     <div id="catalog"></div>
-    <p class="empty" id="empty">No services match that search.</p>
+    <p class="empty" id="empty">Nothing on the menu matches that search.</p>
   </div>
 </main>
 
-<footer>LAIRE. Delivery Points and scope are confirmed in your proposal or addendum.</footer>
+<footer>LAIRE. Delivery Points and final scope are confirmed in your proposal or addendum.</footer>
 
 <div class="tray" id="tray" aria-live="polite">
   <div class="tray-bar">
     <div class="tray-total" id="trayTotal">0 DP</div>
     <div class="grow"></div>
-    <button type="button" class="ghost" id="trayToggle">Show list</button>
-    <button type="button" class="ghost" id="trayClear">Clear</button>
-    <button type="button" class="solid" id="trayCopy">Copy plan</button>
+    <button type="button" class="link" id="trayToggle">Order</button>
+    <button type="button" class="link" id="trayClear">Clear</button>
+    <button type="button" class="btn" id="trayCopy">Copy plan</button>
   </div>
   <div class="tray-list"><ul id="trayList"></ul></div>
 </div>
@@ -214,100 +342,172 @@
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const pad = n => String(n).padStart(2, "0");
 
-  // Build HubSpot data from the raw lines.
-  const hubOrder = [];
-  const hubs = {};
+  // HubSpot data
+  const hubOrder = [], hubs = {};
   window.HUBSPOT_RAW.trim().split("\n").forEach(line => {
     const [hub, cat, tier, lvl, dp, id, name] = line.split("|");
     if (!hubs[hub]) { hubs[hub] = {}; hubOrder.push(hub); }
     (hubs[hub][cat] = hubs[hub][cat] || []).push({ hub, cat, tier, lvl, dp: Number(dp), id, n: name });
   });
 
-  const plan = new Map(); // key -> {n, dp, group}
+  // Flat rows for the table
+  const rows = [];
+  window.PLAYBOOK.forEach(c => c.items.forEach(i => rows.push({
+    key: "m:" + c.cat + ":" + i.n, catalog: "Marketing", cat: c.cat, n: i.n, dp: i.dp, d: i.d, days: i.days || "", id: "", tier: "", lvl: ""
+  })));
+  hubOrder.forEach(h => Object.keys(hubs[h]).forEach(c => hubs[h][c].forEach(t => rows.push({
+    key: "h:" + t.id, catalog: "HubSpot", cat: h + ": " + c, n: t.n, dp: t.dp, d: "", days: "", id: t.id, tier: t.tier, lvl: t.lvl
+  }))));
+
+  const plan = new Map();
   let tab = "marketing";
+  let sort = { col: null, dir: 1 };
 
-  function stepsHtml(steps) {
-    if (!steps) return "";
-    const list = steps.split("|").map(s => `<li>${esc(s)}</li>`).join("");
-    return `<details class="steps internal-only"><summary>Workflow steps</summary><ol>${list}</ol></details>`;
+  const priceHtml = dp => dp == null ? `<span class="price quote">Custom quote</span>` : `<span class="price">${dp}<small>DP</small></span>`;
+  const addBtn = (key, n, dp, group) => dp == null ? "" :
+    `<button type="button" class="add" data-key="${esc(key)}" data-n="${esc(n)}" data-dp="${dp}" data-group="${esc(group)}">Add</button>`;
+
+  function dishMarketing(i, cat) {
+    const key = "m:" + cat + ":" + i.n;
+    const steps = i.steps ? `<details class="steps internal-only"><summary>Workflow</summary><ol>${i.steps.split("|").map(s => `<li>${esc(s)}</li>`).join("")}</ol></details>` : "";
+    const days = i.days ? `<span class="tag internal-only">~${i.days} day turnaround</span>` : "";
+    return `<div class="dish" data-search="${esc((i.n + " " + i.d + " " + cat + " " + (i.steps || "")).toLowerCase())}">
+      <div class="dish-line"><span class="dish-name">${esc(i.n)}</span><span class="leader"></span>${priceHtml(i.dp)}</div>
+      <p class="dish-desc">${esc(i.d)}</p>
+      <div class="dish-foot">${days}${addBtn(key, i.n, i.dp, cat)}</div>${steps}</div>`;
   }
 
-  function cardMarketing(item, cat) {
-    const key = "m:" + cat + ":" + item.n;
-    const dp = item.dp == null ? `<span class="dp quote">Custom quote</span>` : `<span class="dp">${item.dp} DP</span>`;
-    const meta = item.days ? `<div class="meta internal-only"><span>~${item.days} day turnaround</span></div>` : "";
-    const btn = item.dp == null ? "" : `<div class="card-foot"><button type="button" class="add" data-key="${esc(key)}" data-n="${esc(item.n)}" data-dp="${item.dp}" data-group="${esc(cat)}">Add</button></div>`;
-    return `<article class="card" data-search="${esc((item.n + " " + item.d + " " + cat + " " + (item.steps || "")).toLowerCase())}">
-      <div class="card-top"><h3>${esc(item.n)}</h3>${dp}</div>
-      <p>${esc(item.d)}</p>${meta}${stepsHtml(item.steps)}${btn}</article>`;
+  function dishHub(t) {
+    return `<div class="dish" data-search="${esc((t.n + " " + t.hub + " " + t.cat + " " + t.id).toLowerCase())}">
+      <div class="dish-line"><span class="dish-name">${esc(t.n)}</span><span class="leader"></span>${priceHtml(t.dp)}</div>
+      <div class="dish-foot"><span class="tag internal-only">${esc(t.id)}</span><span class="tag internal-only">${esc(t.tier)}</span><span class="tag internal-only lvl-${esc(t.lvl)}">${esc(t.lvl)}</span>${addBtn("h:" + t.id, t.n, t.dp, "HubSpot " + t.hub)}</div></div>`;
   }
 
-  function cardHub(t) {
-    const key = "h:" + t.id;
-    return `<article class="card mini" data-search="${esc((t.n + " " + t.hub + " " + t.cat + " " + t.id).toLowerCase())}">
-      <div class="card-top"><h3>${esc(t.n)}</h3><span class="dp">${t.dp} DP</span></div>
-      <div class="meta internal-only"><span>${esc(t.id)}</span><span>${esc(t.tier)}</span><span class="lvl-${esc(t.lvl)}">${esc(t.lvl)}</span></div>
-      <div class="card-foot"><button type="button" class="add" data-key="${esc(key)}" data-n="${esc(t.n)}" data-dp="${t.dp}" data-group="${esc("HubSpot " + t.hub)}">Add</button></div></article>`;
+  function course(id, num, title, blurb, count, inner) {
+    return `<section class="course reveal" id="${id}">
+      <div class="course-head"><div><div class="course-num">${pad(num)}</div><h2>${esc(title)}</h2><p class="course-blurb">${esc(blurb)}</p></div>
+      <span class="course-count">${count}</span></div><div class="board">${inner}</div></section>`;
   }
 
-  function render() {
+  function renderMenu() {
     let html = "", chips = "";
     if (tab === "marketing") {
-      window.PLAYBOOK.forEach(c => {
+      window.PLAYBOOK.forEach((c, i) => {
         const id = "m-" + slug(c.cat);
         chips += `<a class="chip" href="#${id}">${esc(c.cat)}</a>`;
-        html += `<section class="cat" id="${id}"><div class="cat-head"><h2>${esc(c.cat)}</h2><span class="cat-count">${c.items.length} services</span></div>
-          <p class="cat-blurb">${esc(c.blurb)}</p><div class="grid">${c.items.map(i => cardMarketing(i, c.cat)).join("")}</div></section>`;
+        html += course(id, i + 1, c.cat, c.blurb, c.items.length + " items", c.items.map(it => dishMarketing(it, c.cat)).join(""));
       });
     } else {
-      hubOrder.forEach(h => {
+      hubOrder.forEach((h, i) => {
         const id = "h-" + slug(h);
         const cats = hubs[h];
         const n = Object.values(cats).reduce((a, l) => a + l.length, 0);
         chips += `<a class="chip" href="#${id}">${esc(h)}</a>`;
-        html += `<section class="cat" id="${id}"><div class="cat-head"><h2>${esc(h)}</h2><span class="cat-count">${n} tasks</span></div>
-          <p class="cat-blurb">${esc(window.HUB_BLURBS[h] || "")}</p>`;
-        Object.keys(cats).forEach(c => {
-          html += `<div class="subgroup"><div class="sub">${esc(c)}</div><div class="grid tight">${cats[c].map(cardHub).join("")}</div></div>`;
-        });
-        html += `</section>`;
+        const inner = Object.keys(cats).map(c => `<div class="sub-head">${esc(c)}</div>${cats[c].map(dishHub).join("")}`).join("");
+        html += course(id, i + 1, h, window.HUB_BLURBS[h] || "", n + " items", inner);
       });
     }
     $("#catalog").innerHTML = html;
     $(".chips").innerHTML = chips;
-    syncSelected();
-    filter();
+    $(".chips").style.display = "";
   }
 
-  function filter() {
-    const q = $(".search").value.trim().toLowerCase();
-    const terms = q.split(/\s+/).filter(Boolean);
+  const cols = [
+    { k: "catalog", label: "Catalog" },
+    { k: "cat", label: "Category" },
+    { k: "n", label: "Service" },
+    { k: "dp", label: "DP", num: true },
+    { k: "d", label: "Description" },
+    { k: "days", label: "Days", internal: true, num: true },
+    { k: "id", label: "Task ID", internal: true },
+    { k: "tier", label: "HubSpot tier", internal: true },
+    { k: "lvl", label: "Complexity", internal: true }
+  ];
+
+  function renderTable() {
+    $(".chips").innerHTML = "";
+    $(".chips").style.display = "none";
+    const head = cols.map(c => `<th data-col="${c.k}" class="${c.internal ? "internal-only" : ""}" ${sort.col === c.k ? `aria-sort="${sort.dir > 0 ? "ascending" : "descending"}"` : ""}>${c.label}</th>`).join("");
+    $("#catalog").innerHTML = `<div class="table-wrap">
+      <div class="table-tools"><span class="count" id="rowCount"></span><button type="button" class="btn ghost" id="csv">Download CSV</button></div>
+      <table><thead><tr>${head}</tr></thead><tbody id="tbody"></tbody></table></div>`;
+    fillTable();
+  }
+
+  function visibleRows() {
+    const terms = $(".search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let list = rows.filter(r => { const hay = (r.catalog + " " + r.cat + " " + r.n + " " + r.d + " " + r.id).toLowerCase(); return terms.every(t => hay.includes(t)); });
+    if (sort.col) {
+      const c = cols.find(x => x.k === sort.col);
+      list = list.slice().sort((a, b) => {
+        let x = a[sort.col], y = b[sort.col];
+        if (c.num) { x = x === "" || x == null ? -1 : Number(x); y = y === "" || y == null ? -1 : Number(y); return (x - y) * sort.dir; }
+        return String(x).localeCompare(String(y)) * sort.dir;
+      });
+    }
+    return list;
+  }
+
+  function fillTable() {
+    const list = visibleRows();
+    $("#tbody").innerHTML = list.map(r => `<tr>
+      <td class="muted">${esc(r.catalog)}</td><td class="muted">${esc(r.cat)}</td><td class="svc">${esc(r.n)}</td>
+      <td class="num">${r.dp == null ? "Quote" : r.dp}</td><td class="muted">${esc(r.d)}</td>
+      <td class="internal-only muted">${esc(r.days)}</td><td class="internal-only muted">${esc(r.id)}</td>
+      <td class="internal-only muted">${esc(r.tier)}</td><td class="internal-only muted">${esc(r.lvl)}</td></tr>`).join("");
+    $("#rowCount").textContent = `${list.length} of ${rows.length} services`;
+    $("#empty").style.display = list.length ? "none" : "block";
+  }
+
+  function downloadCsv() {
+    const internal = document.body.classList.contains("internal");
+    const use = cols.filter(c => internal || !c.internal);
+    const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const lines = [use.map(c => q(c.label)).join(",")].concat(visibleRows().map(r => use.map(c => q(c.k === "dp" && r.dp == null ? "Custom quote" : r[c.k])).join(",")));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
+    a.download = "laire-service-menu.csv";
+    a.click();
+  }
+
+  function filterMenu() {
+    const terms = $(".search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let shown = 0;
-    $$(".card", $("#catalog")).forEach(card => {
-      const hit = terms.every(t => card.dataset.search.includes(t));
-      card.style.display = hit ? "" : "none";
-      if (hit) shown++;
+    $$(".dish").forEach(d => { const hit = terms.every(t => d.dataset.search.includes(t)); d.style.display = hit ? "" : "none"; if (hit) shown++; });
+    $$(".sub-head").forEach(h => {
+      let n = h.nextElementSibling, any = false;
+      while (n && !n.classList.contains("sub-head")) { if (n.style.display !== "none") any = true; n = n.nextElementSibling; }
+      h.style.display = any ? "" : "none";
     });
-    $$(".subgroup").forEach(g => { g.style.display = $$(".card", g).some(c => c.style.display !== "none") ? "" : "none"; });
-    $$("section.cat").forEach(s => { s.style.display = $$(".card", s).some(c => c.style.display !== "none") ? "" : "none"; });
+    $$(".course").forEach(s => {
+      const any = $$(".dish", s).some(d => d.style.display !== "none");
+      s.style.display = any ? "" : "none";
+      if (terms.length) s.classList.add("in");
+    });
     $("#empty").style.display = shown ? "none" : "block";
   }
 
-  function syncSelected() {
+  function render() {
+    if (tab === "table") renderTable(); else { renderMenu(); filterMenu(); observe(); }
+    syncPlan();
+  }
+
+  function syncPlan() {
     $$(".add").forEach(b => {
       const on = plan.has(b.dataset.key);
       b.textContent = on ? "Added" : "Add";
       b.setAttribute("aria-pressed", on);
-      b.closest(".card").classList.toggle("selected", on);
+      b.closest(".dish").classList.toggle("selected", on);
     });
     const total = [...plan.values()].reduce((a, p) => a + p.dp, 0);
-    $("#trayTotal").innerHTML = `${total} DP<small>${plan.size} service${plan.size === 1 ? "" : "s"}</small>`;
+    $("#trayTotal").innerHTML = `${total} DP<small>${plan.size} item${plan.size === 1 ? "" : "s"}</small>`;
     $("#tray").classList.toggle("show", plan.size > 0);
     $("#trayList").innerHTML = [...plan.entries()].map(([k, p]) =>
-      `<li><span>${esc(p.n)} <span style="color:#c9d1e3">(${esc(p.group)})</span></span><span>${p.dp} DP <button type="button" class="x" data-remove="${esc(k)}" aria-label="Remove ${esc(p.n)}">x</button></span></li>`).join("");
+      `<li><span>${esc(p.n)}<span class="g">${esc(p.group)}</span></span><span>${p.dp} DP<button type="button" class="x" data-remove="${esc(k)}" aria-label="Remove ${esc(p.n)}">x</button></span></li>`).join("");
   }
 
   function setView(v) {
@@ -318,34 +518,85 @@
     history.replaceState(null, "", url);
   }
 
+  // Scroll reveal
+  let io;
+  function observe() {
+    if (!("IntersectionObserver" in window)) { $$(".reveal").forEach(e => e.classList.add("in")); return; }
+    io && io.disconnect();
+    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    $$(".reveal").forEach(e => io.observe(e));
+  }
+
   document.addEventListener("click", e => {
+    const th = e.target.closest("th[data-col]");
+    if (th) {
+      const c = th.dataset.col;
+      sort = sort.col === c ? { col: c, dir: -sort.dir } : { col: c, dir: 1 };
+      renderTable();
+      return;
+    }
     const t = e.target.closest("button");
     if (!t) return;
     if (t.dataset.tab) {
       tab = t.dataset.tab;
-      $$("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b === t));
+      $$("[data-tab]").forEach(b => b.setAttribute("aria-selected", b === t));
       render();
     } else if (t.dataset.view) {
       setView(t.dataset.view);
     } else if (t.classList.contains("add")) {
       const k = t.dataset.key;
       if (plan.has(k)) plan.delete(k); else plan.set(k, { n: t.dataset.n, dp: Number(t.dataset.dp), group: t.dataset.group });
-      syncSelected();
+      syncPlan();
     } else if (t.dataset.remove) {
-      plan.delete(t.dataset.remove); syncSelected();
+      plan.delete(t.dataset.remove); syncPlan();
     } else if (t.id === "trayToggle") {
       const open = $("#tray").classList.toggle("open");
-      t.textContent = open ? "Hide list" : "Show list";
+      t.textContent = open ? "Hide" : "Order";
     } else if (t.id === "trayClear") {
-      plan.clear(); syncSelected();
+      plan.clear(); syncPlan();
     } else if (t.id === "trayCopy") {
       const total = [...plan.values()].reduce((a, p) => a + p.dp, 0);
       const text = [...plan.values()].map(p => `- ${p.n} (${p.group}): ${p.dp} DP`).join("\n") + `\nTotal: ${total} DP`;
       navigator.clipboard.writeText(text).then(() => { t.textContent = "Copied"; setTimeout(() => t.textContent = "Copy plan", 1500); });
+    } else if (t.id === "csv") {
+      downloadCsv();
     }
   });
 
-  $(".search").addEventListener("input", filter);
+  $(".search").addEventListener("input", () => tab === "table" ? fillTable() : filterMenu());
+
+  // Particles (same feel as the Lifeline page)
+  (function particles() {
+    const c = $("#particles"), ctx = c.getContext("2d");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let w, h, pts;
+    const colors = ["255,139,113", "129,181,198", "180,187,101"];
+    function size() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
+      const n = Math.round(Math.min(70, innerWidth / 18));
+      pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .25 * dpr, vy: (Math.random() - .5) * .25 * dpr, r: (Math.random() * 1.6 + .6) * dpr, c: colors[Math.random() * 3 | 0] }));
+    }
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      const link = 120 * Math.min(devicePixelRatio || 1, 2);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = `rgba(${p.c},.55)`; ctx.fill();
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy);
+          if (d < link) { ctx.strokeStyle = `rgba(129,181,198,${.12 * (1 - d / link)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    addEventListener("resize", size);
+    size(); tick();
+  })();
+
   setView(new URLSearchParams(location.search).get("view") === "internal" ? "internal" : "client");
   render();
 })();
