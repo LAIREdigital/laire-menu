@@ -33,7 +33,27 @@
   .cart-btn:hover { background: var(--coral-dark); }
   .cart-btn .count { background: #fff; color: var(--coral-dark); border-radius: 999px; min-width: 22px; padding: 0 6px; font-size: 12px; line-height: 20px; text-align: center; }
 
-  main { padding: 20px 0 60px; }
+  .catsel { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 9px 36px 9px 16px; font: inherit; font-size: 14px; font-weight: 700; color: var(--mid); appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233d3642' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; max-width: 260px; }
+  .catsel:focus { outline: none; border-color: var(--turq); }
+  .examples { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-bottom: 14px; font-size: 13px; color: var(--muted); }
+  .examples .lab { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; margin-right: 4px; }
+  .ex { border: 2px solid var(--turq); background: #fff; color: var(--mid); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 13px; }
+  .ex[aria-pressed="true"] { background: var(--turq); }
+  .plan { background: #fff; border: 2px solid var(--turq); border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; }
+  .plan-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .plan h2 { margin: 0; font-size: 21px; }
+  .plan .kicker { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6fb7b4; margin: 0 0 4px; }
+  .plan .lede { margin: 6px 0 0; color: var(--muted); font-size: 15px; max-width: 62ch; }
+  .plan table { margin-top: 14px; font-size: 14.5px; }
+  .plan td { padding: 9px 0; }
+  .plan td:first-child { font-weight: 700; padding-right: 16px; white-space: nowrap; }
+  .plan td.what { color: var(--muted); }
+  .plan td.dp { padding-left: 16px; }
+  .plan tfoot td { border-top: 2px solid var(--mid); border-bottom: 0; font-weight: 900; padding-top: 10px; }
+  .plan .src { font-size: 12.5px; color: var(--faint); margin: 10px 0 0; }
+  .plan .acts { display: flex; gap: 12px; align-items: center; }
+  @media (max-width: 700px) { .catsel { flex: 1; max-width: none; } }
+  main { padding: 16px 0 60px; }
   .meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 14px; margin-bottom: 10px; }
   .linkbtn { border: 0; background: none; color: var(--muted); font-size: 13px; text-decoration: underline; padding: 0; }
   .table { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
@@ -138,12 +158,18 @@
       <button type="button" data-cat="Marketing" aria-pressed="false">Marketing</button>
       <button type="button" data-cat="HubSpot" aria-pressed="false">HubSpot</button>
     </div>
+    <select class="catsel" id="catSel" aria-label="Category"></select>
     <button type="button" class="cart-btn" id="cartBtn">Cart <span class="count" id="cartCount">0</span></button>
   </div>
 </div>
 
 <main>
   <div class="wrap">
+  <div class="examples"><span class="lab">Example plans</span>
+    <button type="button" class="ex" data-plan="starter" aria-pressed="false">Marketing Starter, 30 DP/mo</button>
+    <button type="button" class="ex" data-plan="lifeline" aria-pressed="false">HubSpot Lifeline Standard, 5 DP/mo</button>
+  </div>
+    <div id="plan"></div>
     <div class="meta"><span id="rowCount"></span><button type="button" class="linkbtn" id="csv">Download CSV</button></div>
     <div class="table"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
     <p class="empty" id="empty">No services match that search.</p>
@@ -195,6 +221,54 @@
     { k: "lvl", label: "Complexity", internal: true },
     { k: "dp", label: "DP", num: true, cls: "dp" }
   ];
+  // Example plans, from lairedigital.com/pricing and /hubspot-lifeline
+  const PLANS = {
+    starter: {
+      kicker: "Marketing example", title: "Marketing Starter", dp: 30, catalog: "Marketing", cat: "Example plan",
+      lede: "A steady monthly content and ads program. Every plan is built around your goals, so treat this as a starting point.",
+      lines: [
+        ["1 new blog a month", "Attract your buyer personas to your website with educational content.", 6],
+        ["12 social posts a month", "Educational social content to attract new followers or nurture existing ones.", 6],
+        ["1 newsletter a month", "Company news, educational content and product spotlights.", 8],
+        ["Paid ad strategy and management", "More visibility, more traffic and more leads.", 8],
+        ["Client meetings", "Regular check-ins to align on goals and spot new opportunities.", 2]
+      ],
+      src: "Based on the 30 DP Starter plan on lairedigital.com/pricing."
+    },
+    lifeline: {
+      kicker: "HubSpot example", title: "HubSpot Lifeline Standard: clean up your data", dp: 5, catalog: "HubSpot", cat: "Example plan",
+      lede: "One month of Lifeline. A HubSpot specialist on a 30-minute working call every other week, with hands-on work between calls. Month to month.",
+      lines: [
+        ["Week 1", "Call to review messy properties and duplicates.", ""],
+        ["Week 2", "We clean up properties and merge duplicates.", ""],
+        ["Week 3", "Call to confirm changes and review what is left.", ""],
+        ["Week 4", "We build workflows to auto-associate contacts, companies and deals.", ""],
+        ["All month", "Project management and status updates.", ""]
+      ],
+      src: "Based on the example months on lairedigital.com/hubspot-lifeline. Each 30-minute call uses 1 DP. Lifeline Pro is 10 DP a month with a weekly call."
+    }
+  };
+  Object.entries(PLANS).forEach(([k, p]) => { items["p:" + k] = { key: "p:" + k, n: p.title + " (1 month)", dp: p.dp, catalog: p.catalog, cat: p.cat }; });
+  let plan = null, category = "";
+
+  function renderPlan() {
+    $$("[data-plan]").forEach(b => b.setAttribute("aria-pressed", b.dataset.plan === plan));
+    const p = PLANS[plan];
+    if (!p) { $("#plan").innerHTML = ""; return; }
+    const inCart = cart.has("p:" + plan);
+    $("#plan").innerHTML = `<div class="plan"><div class="plan-head"><div><p class="kicker">${esc(p.kicker)}</p><h2>${esc(p.title)}</h2><p class="lede">${esc(p.lede)}</p></div>
+      <div class="acts"><button type="button" class="btn" data-addplan="${plan}">${inCart ? "In cart" : "Add plan to cart"}</button><button type="button" class="linkbtn" data-plan-close>Close</button></div></div>
+      <table><tbody>${p.lines.map(l => `<tr><td>${esc(l[0])}</td><td class="what">${esc(l[1])}</td><td class="dp">${l[2] === "" ? "" : l[2]}</td></tr>`).join("")}</tbody>
+      <tfoot><tr><td>Total</td><td></td><td class="dp">${p.dp} DP/mo</td></tr></tfoot></table>
+      <p class="src">${esc(p.src)}</p></div>`;
+  }
+
+  function fillCats() {
+    const cats = [...new Set(rows.filter(r => catalog === "all" || r.catalog === catalog).map(r => r.cat))];
+    if (!cats.includes(category)) category = "";
+    $("#catSel").innerHTML = `<option value="">All categories</option>` + cats.map(c => `<option${c === category ? " selected" : ""}>${esc(c)}</option>`).join("");
+  }
+
   let catalog = "all", sort = { col: null, dir: 1 }, stage = "cart";
 
   // Cart: key -> qty, kept in this browser
@@ -206,7 +280,7 @@
 
   function visible() {
     const terms = $(".search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    let list = rows.filter(r => (catalog === "all" || r.catalog === catalog) &&
+    let list = rows.filter(r => (catalog === "all" || r.catalog === catalog) && (!category || r.cat === category) &&
       terms.every(t => (r.n + " " + r.cat + " " + (r.sub || "") + " " + r.d + " " + r.id).toLowerCase().includes(t)));
     if (sort.col) {
       const c = cols.find(x => x.k === sort.col);
@@ -240,6 +314,7 @@
     try { localStorage.setItem("laire-menu-cart", JSON.stringify([...cart])); } catch (e) {}
     $("#cartCount").textContent = totalQty();
     renderTable();
+    renderPlan();
     if (stage === "cart") renderCart();
   }
 
@@ -357,7 +432,10 @@
     if (th) { const c = th.dataset.col; sort = sort.col === c ? { col: c, dir: -sort.dir } : { col: c, dir: 1 }; return renderTable(); }
     const t = e.target.closest("button"); if (!t) return;
     const d = t.dataset;
-    if (d.cat) { catalog = d.cat; $$("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b === t)); renderTable(); }
+    if (d.cat) { catalog = d.cat; $$("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b === t)); fillCats(); renderTable(); }
+    else if (d.plan) { plan = plan === d.plan ? null : d.plan; renderPlan(); }
+    else if ("planClose" in d) { plan = null; renderPlan(); }
+    else if (d.addplan) { if (!cart.has("p:" + d.addplan)) cart.set("p:" + d.addplan, 1); sync(); open(); }
     else if (d.toggle) cart.has(d.toggle) ? (cart.delete(d.toggle), sync()) : inc(d.toggle);
     else if (d.inc) inc(d.inc);
     else if (d.dec) dec(d.dec);
@@ -371,6 +449,8 @@
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   $(".search").addEventListener("input", renderTable);
+  $("#catSel").addEventListener("change", e => { category = e.target.value; renderTable(); });
+  fillCats();
 
   setView(new URLSearchParams(location.search).get("view") === "internal");
   sync();
