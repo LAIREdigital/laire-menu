@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAIRE Service Menu</title>
+<meta name="description" content="Every LAIRE marketing and HubSpot service, with Delivery Points.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14213d;
+    --ink-2: #3d4a66;
+    --muted: #6b7690;
+    --line: #e3e7ef;
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --accent: #ff9900;
+    --accent-ink: #8a4f00;
+    --accent-soft: #fff3e0;
+    --good: #1f7a4d;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Lato, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  button { font: inherit; cursor: pointer; }
+
+  /* Header */
+  header.top {
+    background: var(--ink);
+    color: #fff;
+    padding: 40px 24px 28px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .brand { font-weight: 900; letter-spacing: 0.18em; font-size: 14px; opacity: 0.85; }
+  .brand b { color: var(--accent); }
+  h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; margin: 10px 0 8px; line-height: 1.1; }
+  .lede { max-width: 680px; color: #c9d1e3; margin: 0; font-size: 17px; }
+  .dp-note { margin-top: 14px; font-size: 14px; color: #c9d1e3; }
+  .dp-note strong { color: #fff; }
+
+  /* Controls */
+  .controls {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(246,247,251,0.96);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .controls .wrap { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 24px; }
+  .seg { display: inline-flex; background: #e9ecf3; border-radius: 999px; padding: 3px; }
+  .seg button {
+    border: 0; background: transparent; padding: 7px 16px; border-radius: 999px;
+    color: var(--ink-2); font-weight: 700; font-size: 14px;
+  }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(20,33,61,0.15); }
+  .search {
+    flex: 1 1 240px; min-width: 200px;
+    border: 1px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 9px 16px; font: inherit; font-size: 15px; color: var(--ink);
+  }
+  .search:focus, .seg button:focus-visible, .chip:focus-visible, .add:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .view-label { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 0 24px 12px; max-width: 1180px; margin: 0 auto; scrollbar-width: thin; }
+  .chip {
+    flex: none; border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+    padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--ink-2); }
+
+  /* Sections */
+  main .wrap { padding: 8px 24px 120px; }
+  section.cat { padding-top: 28px; scroll-margin-top: 120px; }
+  .cat-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .cat-head h2 { font-size: 22px; font-weight: 900; margin: 0; }
+  .cat-count { font-size: 13px; color: var(--muted); font-weight: 700; }
+  .cat-blurb { color: var(--ink-2); margin: 0 0 14px; }
+  .sub { font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 18px 0 8px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .grid.tight { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .card:hover { border-color: #c8cfdd; box-shadow: 0 2px 10px rgba(20,33,61,0.06); }
+  .card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .card-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .card h3 { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.3; }
+  .card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+  .dp {
+    flex: none; font-weight: 900; font-size: 13px; color: var(--accent-ink);
+    background: var(--accent-soft); border-radius: 8px; padding: 3px 8px; white-space: nowrap;
+  }
+  .dp.quote { color: var(--ink-2); background: #eef1f6; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
+  .meta span { background: #f1f3f8; border-radius: 6px; padding: 2px 7px; }
+  .meta .lvl-Advanced { color: #9b2c2c; background: #fdecec; }
+  .meta .lvl-Intermediate { color: #8a4f00; background: var(--accent-soft); }
+  .meta .lvl-Basic { color: var(--good); background: #e7f5ee; }
+  details.steps { font-size: 13px; color: var(--ink-2); }
+  details.steps summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+  details.steps ol { margin: 6px 0 0; padding-left: 20px; }
+  .card-foot { margin-top: auto; display: flex; justify-content: flex-end; }
+  .add {
+    border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px;
+    padding: 5px 12px; font-size: 13px; font-weight: 700;
+  }
+  .add:hover { border-color: var(--ink); }
+  .card.selected .add { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .card.mini { padding: 12px 14px; gap: 6px; }
+  .card.mini h3 { font-size: 14px; }
+
+  .internal-only { display: none; }
+  body.internal .internal-only { display: revert; }
+  body.internal details.internal-only { display: block; }
+  body.internal .meta.internal-only { display: flex; }
+
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; display: none; }
+
+  /* Plan tray */
+  .tray {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%) translateY(140%);
+    width: min(720px, calc(100% - 24px)); background: var(--ink); color: #fff;
+    border-radius: 14px; box-shadow: 0 10px 30px rgba(20,33,61,0.35);
+    transition: transform .2s ease; z-index: 30;
+  }
+  .tray.show { transform: translateX(-50%) translateY(0); }
+  .tray-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+  .tray-total { font-weight: 900; font-size: 18px; }
+  .tray-total small { font-weight: 400; font-size: 13px; color: #c9d1e3; margin-left: 6px; }
+  .tray-bar .grow { flex: 1; }
+  .tray button { border: 0; border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: 13px; }
+  .tray .ghost { background: transparent; color: #c9d1e3; }
+  .tray .solid { background: var(--accent); color: #fff; }
+  .tray-list { display: none; max-height: 40vh; overflow: auto; border-top: 1px solid rgba(255,255,255,0.12); padding: 8px 16px 12px; font-size: 14px; }
+  .tray.open .tray-list { display: block; }
+  .tray-list li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+  .tray-list ul { list-style: none; margin: 0; padding: 0; }
+  .tray-list .x { background: transparent; color: #c9d1e3; padding: 0 4px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 24px 40px; }
+
+  @media (max-width: 600px) {
+    header.top { padding: 28px 18px 22px; }
+    .controls .wrap, main .wrap { padding-left: 16px; padding-right: 16px; }
+    .chips { padding-left: 16px; padding-right: 16px; }
+  }
+  @media print {
+    .controls, .tray, .add { display: none !important; }
+    body { background: #fff; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><b>LAIRE</b> SERVICE MENU</div>
+    <h1>What we do, and what it costs</h1>
+    <p class="lede">Every marketing and HubSpot service we offer, in one place. Pick what you need, see the total, and bring it to your next call.</p>
+    <p class="dp-note"><strong>DP = Delivery Points.</strong> Each service has a set DP value. Your plan includes a monthly DP budget, and you spend it on any mix of services below.</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Catalog">
+      <button type="button" data-tab="marketing" aria-pressed="true">Marketing Services</button>
+      <button type="button" data-tab="hubspot" aria-pressed="false">HubSpot Services</button>
+    </div>
+    <input class="search" type="search" placeholder="Search services, e.g. blog, nurture, Salesforce" aria-label="Search services">
+    <span class="view-label">View</span>
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" data-view="client" aria-pressed="true">Client</button>
+      <button type="button" data-view="internal" aria-pressed="false">Internal</button>
+    </div>
+  </div>
+  <nav class="chips" aria-label="Categories"></nav>
+</div>
+
+<main>
+  <div class="wrap">
+    <div id="catalog"></div>
+    <p class="empty" id="empty">No services match that search.</p>
+  </div>
+</main>
+
+<footer>LAIRE. Delivery Points and scope are confirmed in your proposal or addendum.</footer>
+
+<div class="tray" id="tray" aria-live="polite">
+  <div class="tray-bar">
+    <div class="tray-total" id="trayTotal">0 DP</div>
+    <div class="grow"></div>
+    <button type="button" class="ghost" id="trayToggle">Show list</button>
+    <button type="button" class="ghost" id="trayClear">Clear</button>
+    <button type="button" class="solid" id="trayCopy">Copy plan</button>
+  </div>
+  <div class="tray-list"><ul id="trayList"></ul></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+  // Build HubSpot data from the raw lines.
+  const hubOrder = [];
+  const hubs = {};
+  window.HUBSPOT_RAW.trim().split("\n").forEach(line => {
+    const [hub, cat, tier, lvl, dp, id, name] = line.split("|");
+    if (!hubs[hub]) { hubs[hub] = {}; hubOrder.push(hub); }
+    (hubs[hub][cat] = hubs[hub][cat] || []).push({ hub, cat, tier, lvl, dp: Number(dp), id, n: name });
+  });
+
+  const plan = new Map(); // key -> {n, dp, group}
+  let tab = "marketing";
+
+  function stepsHtml(steps) {
+    if (!steps) return "";
+    const list = steps.split("|").map(s => `<li>${esc(s)}</li>`).join("");
+    return `<details class="steps internal-only"><summary>Workflow steps</summary><ol>${list}</ol></details>`;
+  }
+
+  function cardMarketing(item, cat) {
+    const key = "m:" + cat + ":" + item.n;
+    const dp = item.dp == null ? `<span class="dp quote">Custom quote</span>` : `<span class="dp">${item.dp} DP</span>`;
+    const meta = item.days ? `<div class="meta internal-only"><span>~${item.days} day turnaround</span></div>` : "";
+    const btn = item.dp == null ? "" : `<div class="card-foot"><button type="button" class="add" data-key="${esc(key)}" data-n="${esc(item.n)}" data-dp="${item.dp}" data-group="${esc(cat)}">Add</button></div>`;
+    return `<article class="card" data-search="${esc((item.n + " " + item.d + " " + cat + " " + (item.steps || "")).toLowerCase())}">
+      <div class="card-top"><h3>${esc(item.n)}</h3>${dp}</div>
+      <p>${esc(item.d)}</p>${meta}${stepsHtml(item.steps)}${btn}</article>`;
+  }
+
+  function cardHub(t) {
+    const key = "h:" + t.id;
+    return `<article class="card mini" data-search="${esc((t.n + " " + t.hub + " " + t.cat + " " + t.id).toLowerCase())}">
+      <div class="card-top"><h3>${esc(t.n)}</h3><span class="dp">${t.dp} DP</span></div>
+      <div class="meta internal-only"><span>${esc(t.id)}</span><span>${esc(t.tier)}</span><span class="lvl-${esc(t.lvl)}">${esc(t.lvl)}</span></div>
+      <div class="card-foot"><button type="button" class="add" data-key="${esc(key)}" data-n="${esc(t.n)}" data-dp="${t.dp}" data-group="${esc("HubSpot " + t.hub)}">Add</button></div></article>`;
+  }
+
+  function render() {
+    let html = "", chips = "";
+    if (tab === "marketing") {
+      window.PLAYBOOK.forEach(c => {
+        const id = "m-" + slug(c.cat);
+        chips += `<a class="chip" href="#${id}">${esc(c.cat)}</a>`;
+        html += `<section class="cat" id="${id}"><div class="cat-head"><h2>${esc(c.cat)}</h2><span class="cat-count">${c.items.length} services</span></div>
+          <p class="cat-blurb">${esc(c.blurb)}</p><div class="grid">${c.items.map(i => cardMarketing(i, c.cat)).join("")}</div></section>`;
+      });
+    } else {
+      hubOrder.forEach(h => {
+        const id = "h-" + slug(h);
+        const cats = hubs[h];
+        const n = Object.values(cats).reduce((a, l) => a + l.length, 0);
+        chips += `<a class="chip" href="#${id}">${esc(h)}</a>`;
+        html += `<section class="cat" id="${id}"><div class="cat-head"><h2>${esc(h)}</h2><span class="cat-count">${n} tasks</span></div>
+          <p class="cat-blurb">${esc(window.HUB_BLURBS[h] || "")}</p>`;
+        Object.keys(cats).forEach(c => {
+          html += `<div class="subgroup"><div class="sub">${esc(c)}</div><div class="grid tight">${cats[c].map(cardHub).join("")}</div></div>`;
+        });
+        html += `</section>`;
+      });
+    }
+    $("#catalog").innerHTML = html;
+    $(".chips").innerHTML = chips;
+    syncSelected();
+    filter();
+  }
+
+  function filter() {
+    const q = $(".search").value.trim().toLowerCase();
+    const terms = q.split(/\s+/).filter(Boolean);
+    let shown = 0;
+    $$(".card", $("#catalog")).forEach(card => {
+      const hit = terms.every(t => card.dataset.search.includes(t));
+      card.style.display = hit ? "" : "none";
+      if (hit) shown++;
+    });
+    $$(".subgroup").forEach(g => { g.style.display = $$(".card", g).some(c => c.style.display !== "none") ? "" : "none"; });
+    $$("section.cat").forEach(s => { s.style.display = $$(".card", s).some(c => c.style.display !== "none") ? "" : "none"; });
+    $("#empty").style.display = shown ? "none" : "block";
+  }
+
+  function syncSelected() {
+    $$(".add").forEach(b => {
+      const on = plan.has(b.dataset.key);
+      b.textContent = on ? "Added" : "Add";
+      b.setAttribute("aria-pressed", on);
+      b.closest(".card").classList.toggle("selected", on);
+    });
+    const total = [...plan.values()].reduce((a, p) => a + p.dp, 0);
+    $("#trayTotal").innerHTML = `${total} DP<small>${plan.size} service${plan.size === 1 ? "" : "s"}</small>`;
+    $("#tray").classList.toggle("show", plan.size > 0);
+    $("#trayList").innerHTML = [...plan.entries()].map(([k, p]) =>
+      `<li><span>${esc(p.n)} <span style="color:#c9d1e3">(${esc(p.group)})</span></span><span>${p.dp} DP <button type="button" class="x" data-remove="${esc(k)}" aria-label="Remove ${esc(p.n)}">x</button></span></li>`).join("");
+  }
+
+  function setView(v) {
+    document.body.classList.toggle("internal", v === "internal");
+    $$("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v));
+    const url = new URL(location.href);
+    if (v === "internal") url.searchParams.set("view", "internal"); else url.searchParams.delete("view");
+    history.replaceState(null, "", url);
+  }
+
+  document.addEventListener("click", e => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    if (t.dataset.tab) {
+      tab = t.dataset.tab;
+      $$("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b === t));
+      render();
+    } else if (t.dataset.view) {
+      setView(t.dataset.view);
+    } else if (t.classList.contains("add")) {
+      const k = t.dataset.key;
+      if (plan.has(k)) plan.delete(k); else plan.set(k, { n: t.dataset.n, dp: Number(t.dataset.dp), group: t.dataset.group });
+      syncSelected();
+    } else if (t.dataset.remove) {
+      plan.delete(t.dataset.remove); syncSelected();
+    } else if (t.id === "trayToggle") {
+      const open = $("#tray").classList.toggle("open");
+      t.textContent = open ? "Hide list" : "Show list";
+    } else if (t.id === "trayClear") {
+      plan.clear(); syncSelected();
+    } else if (t.id === "trayCopy") {
+      const total = [...plan.values()].reduce((a, p) => a + p.dp, 0);
+      const text = [...plan.values()].map(p => `- ${p.n} (${p.group}): ${p.dp} DP`).join("\n") + `\nTotal: ${total} DP`;
+      navigator.clipboard.writeText(text).then(() => { t.textContent = "Copied"; setTimeout(() => t.textContent = "Copy plan", 1500); });
+    }
+  });
+
+  $(".search").addEventListener("input", filter);
+  setView(new URLSearchParams(location.search).get("view") === "internal" ? "internal" : "client");
+  render();
+})();
+</script>
+</body>
+</html>
