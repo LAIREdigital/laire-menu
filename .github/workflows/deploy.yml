@@ -1,11 +1,11 @@
 name: Deploy menu.laire.ai
 
-# Publishes the site/ folder to GitHub Pages. Custom domain comes from site/CNAME.
+# Publishes the repo root to GitHub Pages. Custom domain comes from CNAME.
 
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/deploy.yml"]
+    paths-ignore: ["README.md"]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: .
       - id: deployment
         uses: actions/deploy-pages@v4
