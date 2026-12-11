@@ -1,6 +1,6 @@
 # menu.laire.ai
 
-LAIRE service menu. Static site at the repo root, deployed to GitHub Pages by `.github/workflows/deploy.yml` on push to main.
+
 
 - `data.js`: all services and DPs. Edit here.
 - `index.html`: page and logic.
