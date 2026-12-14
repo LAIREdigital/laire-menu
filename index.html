@@ -119,6 +119,21 @@
   .done h3 { margin: 0 0 8px; font-size: 21px; }
   .done p { color: var(--muted); margin: 0 0 18px; }
 
+  /* PIN gate */
+  body.locked > *:not(#gate) { display: none !important; }
+  #gate { display: none; }
+  body.locked #gate { display: grid; place-items: center; min-height: 100vh; background: var(--mid); padding: 24px; }
+  .gate-card { background: var(--cream); border-radius: 18px; border-top: 6px solid var(--turq); padding: 36px 32px 30px; width: min(360px, 100%); text-align: center; }
+  .gate-card .logo { color: var(--mid); display: inline-block; margin-bottom: 18px; }
+  .gate-card h1 { font-size: 20px; margin: 0 0 4px; }
+  .gate-card p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+  .pin { width: 100%; text-align: center; font: 900 28px/1 Lato, sans-serif; letter-spacing: .5em; padding: 14px 0 14px .5em; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--mid); }
+  .pin:focus { outline: none; border-color: var(--turq); box-shadow: 0 0 0 3px rgba(139,216,213,.35); }
+  .gate-card .btn { width: 100%; margin-top: 14px; }
+  .gate-err { color: #c2412b; font-size: 14px; min-height: 20px; margin-top: 10px; }
+  .gate-card.shake { animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
   @media (max-width: 700px) {
     .wrap { padding: 0 14px; }
     header p { display: none; }
@@ -127,7 +142,49 @@
   }
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="gate">
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <a class="logo" tabindex="-1" href="https://www.lairedigital.com/" aria-label="LAIRE">
+      <svg width="102" height="36" viewBox="0 0 102 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M34.3884 28.8822H31.4473L37.5061 19.709L40.0094 28.8822H37.395C37.2185 28.1796 36.7218 26.2188 36.5714 25.5391C36.163 26.1959 34.8198 28.2221 34.3884 28.8822Z" fill="currentColor"/>
+        <path d="M9.0918 7.95801H11.8369V26.3959H21.7192V28.8828H9.0918V7.95801Z" fill="currentColor"/>
+        <path d="M50.2246 7.95801H52.9697V28.873H50.2246V7.95801Z" fill="currentColor"/>
+        <path d="M68.9133 19.662C69.7629 19.5346 70.5767 19.2405 71.312 18.796C73.0244 17.7634 74.0505 15.8908 73.9982 13.8941C74.057 11.8451 72.9329 9.94309 71.1093 9.00845C69.4035 8.05421 67.3806 7.96924 65.2727 7.96924H59.6191V28.8843H62.3773C62.3773 27.0803 62.3577 25.2732 62.3773 23.4692L62.4002 20.7862C62.4002 20.5902 62.4002 20.3941 62.4002 20.1947C62.4165 17.7634 62.3773 15.332 62.3773 12.9006V10.4431H65.093C67.1159 10.4431 68.4459 10.5313 69.5734 11.1359C70.6649 11.7209 71.3283 12.8745 71.2793 14.113C71.325 15.1359 70.861 16.1163 70.0374 16.7274C69.0832 17.4496 67.7825 17.6817 65.9329 17.6817H63.8577C63.8577 18.4366 63.8937 19.1849 63.8871 19.9366H65.9329L72.3185 28.8941H75.642L68.9133 19.662Z" fill="currentColor"/>
+        <path d="M82.9984 26.3943C82.9984 26.3943 82.9984 20.1133 82.9984 19.574C82.9984 17.2276 82.9984 14.8812 82.9984 12.5316V10.4401H92.3317V7.95312H80.2402V28.8682H92.5801V26.3812L82.9984 26.3943Z" fill="currentColor"/>
+        <path d="M91.1767 17.667H84.4414V20.0657H91.1767V17.667Z" fill="currentColor"/>
+        <path d="M101.222 36H0V0H101.222V36ZM1.96078 34.0392H99.2614V1.96078H1.96078V34.0392Z" fill="currentColor"/>
+        <path d="M39.5013 7.95801L25.6777 28.873H28.596C29.5764 27.373 37.6189 15.2815 38.5732 13.7783C38.9196 15.3306 41.9784 27.2717 42.3836 28.873H45.2169L39.5013 7.95801Z" fill="currentColor"/>
+      </svg>
+    </a>
+    <h1>Service Menu</h1>
+    <p>Enter the PIN to view.</p>
+    <input class="pin" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="PIN" autofocus>
+    <button type="submit" class="btn">Enter</button>
+    <div class="gate-err" id="gateErr" role="alert"></div>
+  </form>
+</div>
+<script>
+(function () {
+  // PIN check on every page load. Stores only a SHA-256 hash of the PIN.
+  // Note: this is a light gate for a static site, not real security.
+  const HASH = "01ec3d27560e00b678b8ea3afd7c9279919d3cf28eb4ec2bf640c8ecf7629ccc";
+  const form = document.getElementById("gateForm"), pin = document.getElementById("pin"), err = document.getElementById("gateErr");
+  async function sha(t) {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+  async function check() {
+    if ((await sha(pin.value.trim())) === HASH) { document.body.classList.remove("locked"); window.scrollTo(0, 0); return; }
+    err.textContent = "Wrong PIN. Try again.";
+    pin.value = ""; pin.focus();
+    form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+  }
+  form.addEventListener("submit", e => { e.preventDefault(); check(); });
+  pin.addEventListener("input", () => { err.textContent = ""; if (pin.value.length === 4) check(); });
+  pin.focus();
+})();
+</script>
 
 <header>
   <div class="wrap">
