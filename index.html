@@ -37,6 +37,9 @@
   .catsel:focus { outline: none; border-color: var(--turq); }
   .tabs { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 14px; }
   .tabs[hidden], .catsel[hidden] { display: none; }
+  header .seg { margin-left: auto; flex: none; padding: 5px; }
+  header .seg button { padding: 13px 34px; font-size: 18px; }
+  header .seg button[aria-pressed="true"] { background: var(--coral); color: #fff; }
   .examples { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-bottom: 14px; font-size: 13px; color: var(--muted); }
   .examples .lab { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; margin-right: 4px; }
   .ex { border: 2px solid var(--turq); background: #fff; color: var(--mid); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 13px; }
@@ -139,6 +142,9 @@
   @media (max-width: 700px) {
     .wrap { padding: 0 14px; }
     header p { display: none; }
+    header .wrap { flex-wrap: wrap; gap: 14px; }
+    header .seg { display: flex; width: 100%; margin: 0; }
+    header .seg button { flex: 1; padding: 12px; }
     td.desc, th.desc, td.cat, th.cat { display: none; }
     .form { grid-template-columns: 1fr; }
   }
@@ -206,17 +212,16 @@
       <h1>Service Menu</h1>
       <p>Every service, priced in Delivery Points (DP). Add what you need and send the order.</p>
     </div>
+    <div class="seg" role="group" aria-label="Catalog">
+      <button type="button" data-cat="HubSpot" aria-pressed="true">HubSpot</button>
+      <button type="button" data-cat="Marketing" aria-pressed="false">Marketing</button>
+    </div>
   </div>
 </header>
 
 <div class="tools">
   <div class="wrap">
     <input class="search" type="search" placeholder="Search services" aria-label="Search services">
-    <div class="seg" role="group" aria-label="Catalog">
-      <button type="button" data-cat="all" aria-pressed="true">All</button>
-      <button type="button" data-cat="Marketing" aria-pressed="false">Marketing</button>
-      <button type="button" data-cat="HubSpot" aria-pressed="false">HubSpot</button>
-    </div>
     <select class="catsel" id="catSel" aria-label="Category"></select>
     <button type="button" class="cart-btn" id="cartBtn">Cart <span class="count" id="cartCount">0</span></button>
   </div>
@@ -327,7 +332,7 @@
   }
 
   function fillCats() {
-    const cats = [...new Set(rows.filter(r => catalog === "all" || r.catalog === catalog).map(r => r.cat))];
+    const cats = [...new Set(rows.filter(r => r.catalog === catalog).map(r => r.cat))];
     if (!cats.includes(category)) category = "";
     $("#catSel").innerHTML = `<option value="">All categories</option>` + cats.map(c => `<option${c === category ? " selected" : ""}>${esc(c)}</option>`).join("");
   }
@@ -342,7 +347,7 @@
     $("#tabs").innerHTML = ["", ...hubs].map(h => `<button type="button" class="ex" data-tab="${esc(h)}" aria-pressed="${h === tab}">${esc(h || "All HubSpot")}</button>`).join("");
   }
 
-  let catalog = "all", sort = { col: null, dir: 1 }, stage = "cart";
+  let catalog = "HubSpot", sort = { col: null, dir: 1 }, stage = "cart";
 
   // Cart: key -> qty, kept in this browser
   const cart = new Map();
@@ -353,7 +358,7 @@
 
   function visible() {
     const terms = $(".search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    let list = rows.filter(r => (catalog === "all" || r.catalog === catalog) && (!category || r.cat === category) && (!tab || r.hub === tab) &&
+    let list = rows.filter(r => r.catalog === catalog && (!category || r.cat === category) && (!tab || r.hub === tab) &&
       terms.every(t => (r.n + " " + r.cat + " " + (r.sub || "") + " " + r.d + " " + r.id).toLowerCase().includes(t)));
     if (sort.col) {
       const c = cols.find(x => x.k === sort.col);
@@ -525,6 +530,7 @@
   $(".search").addEventListener("input", renderTable);
   $("#catSel").addEventListener("change", e => { category = e.target.value; renderTable(); });
   fillCats();
+  fillTabs();
 
   setView(new URLSearchParams(location.search).get("view") === "internal");
   sync();
