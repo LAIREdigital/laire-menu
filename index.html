@@ -230,10 +230,7 @@
 <main>
   <div class="wrap">
     <div class="tabs" id="tabs" role="group" aria-label="HubSpot areas" hidden></div>
-  <div class="examples"><span class="lab">Example plans</span>
-    <button type="button" class="ex" data-plan="starter" aria-pressed="false">Marketing Starter, 30 DP/mo</button>
-    <button type="button" class="ex" data-plan="lifeline" aria-pressed="false">HubSpot Lifeline Standard, 5 DP/mo</button>
-  </div>
+    <div class="examples" id="examples"></div>
     <div id="plan"></div>
     <div class="meta"><span id="rowCount"></span><button type="button" class="linkbtn" id="csv">Download CSV</button></div>
     <div class="table"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
@@ -289,45 +286,44 @@
     { k: "lvl", label: "Complexity", internal: true },
     { k: "dp", label: "DP", num: true, cls: "dp" }
   ];
-  // Example plans, from lairedigital.com/pricing and /hubspot-lifeline
+  // Example plans, from lairedigital.com/pricing and /hubspot-lifeline. dp null = custom quote.
   const PLANS = {
-    starter: {
-      kicker: "Marketing example", title: "Marketing Starter", dp: 30, catalog: "Marketing", cat: "Example plan",
-      lede: "A steady monthly content and ads program. Every plan is built around your goals, so treat this as a starting point.",
-      lines: [
-        ["1 new blog a month", "Attract your buyer personas to your website with educational content.", 6],
-        ["12 social posts a month", "Educational social content to attract new followers or nurture existing ones.", 6],
-        ["1 newsletter a month", "Company news, educational content and product spotlights.", 8],
-        ["Paid ad strategy and management", "More visibility, more traffic and more leads.", 8],
-        ["Client meetings", "Regular check-ins to align on goals and spot new opportunities.", 2]
-      ],
-      src: "Based on the 30 DP Starter plan on lairedigital.com/pricing."
-    },
-    lifeline: {
-      kicker: "HubSpot example", title: "HubSpot Lifeline Standard: clean up your data", dp: 5, catalog: "HubSpot", cat: "Example plan",
-      lede: "One month of Lifeline. A HubSpot specialist on a 30-minute working call every other week, with hands-on work between calls. Month to month.",
-      lines: [
-        ["Week 1", "Call to review messy properties and duplicates.", ""],
-        ["Week 2", "We clean up properties and merge duplicates.", ""],
-        ["Week 3", "Call to confirm changes and review what is left.", ""],
-        ["Week 4", "We build workflows to auto-associate contacts, companies and deals.", ""],
-        ["All month", "Project management and status updates.", ""]
-      ],
-      src: "Based on the example months on lairedigital.com/hubspot-lifeline. Each 30-minute call uses 1 DP. Lifeline Pro is 10 DP a month with a weekly call."
-    }
+    starter: {"catalog": "Marketing", "chip": "Starter, 30 DP/mo", "title": "Marketing Starter", "dp": 30, "monthly": true, "lede": "A monthly content and ads program. All plans are fully customizable, so treat this as a starting point.", "lines": [["1 new blog a month", "Attract your buyer personas to your website with educational content.", 6], ["12 social posts a month", "Educational social content to attract new followers or nurture existing ones.", 6], ["1 newsletter a month", "Company news, educational content and product spotlights.", 8], ["Paid ad strategy and management", "More visibility, more traffic and more leads.", 8], ["Client meetings", "Regular check-ins to align on goals and spot new opportunities.", 2]], "src": "Based on the plans on lairedigital.com/pricing."},
+    popular: {"catalog": "Marketing", "chip": "Most Popular, 50 DP/mo", "title": "Marketing Most Popular", "dp": 50, "monthly": true, "lede": "A monthly content and ads program. All plans are fully customizable, so treat this as a starting point.", "lines": [["2 new blogs a month", "Attract your buyer personas to your website with educational content.", 12], ["12 social posts a month", "Educational social content to attract new followers or nurture existing ones.", 6], ["1 newsletter a month", "Company news, educational content and product spotlights.", 8], ["Paid ad strategy and management", "More visibility, more traffic and more leads.", 8], ["HubSpot Revenue Operations", "Ongoing HubSpot and revenue operations work.", 12], ["Client meetings", "Regular check-ins to align on goals and spot new opportunities.", 4]], "src": "Based on the plans on lairedigital.com/pricing."},
+    premium: {"catalog": "Marketing", "chip": "Premium, 90 DP/mo", "title": "Marketing Premium", "dp": 90, "monthly": true, "lede": "A monthly content and ads program. All plans are fully customizable, so treat this as a starting point.", "lines": [["4 new blogs a month", "Attract your buyer personas to your website with educational content.", 24], ["24 social posts a month", "Educational social content to attract new followers or nurture existing ones.", 10], ["1 newsletter a month", "Company news, educational content and product spotlights.", 8], ["1 case study a month", "A customer story that shows results.", 8], ["Paid ad strategy and management", "More visibility, more traffic and more leads.", 8], ["HubSpot Revenue Operations", "Ongoing HubSpot and revenue operations work.", 24], ["Client meetings", "Regular check-ins to align on goals and spot new opportunities.", 8]], "src": "Based on the plans on lairedigital.com/pricing."},
+    migration: {"catalog": "Marketing", "chip": "Website migration to HubSpot", "title": "Website migration to HubSpot", "dp": null, "monthly": false, "lede": "Move your existing site and content to HubSpot Content Hub.", "lines": [["Migration", "Existing site and content moved to HubSpot Content Hub.", ""], ["What improves", "Page editing, SEO tools, platform stability and tech support.", ""]], "src": "From lairedigital.com/pricing. Priced by quote."},
+    website: {"catalog": "Marketing", "chip": "Custom website design", "title": "Custom website design", "dp": null, "monthly": false, "lede": "Custom website design and development, ready for marketing.", "lines": [["Design", "Custom website design.", ""], ["Development", "Built and ready for marketing.", ""]], "src": "From lairedigital.com/pricing. Priced by quote."},
+    map: {"catalog": "Marketing", "chip": "Marketing Action Plan", "title": "Marketing Action Plan", "dp": null, "monthly": false, "lede": "A 12-month marketing plan built with the LAIRE team.", "lines": [["AI-Powered MAP", "A 2 to 3 week process using AI plus LAIRE team expertise.", ""], ["Marketing Action Plan by LAIRE", "An 8 week process for businesses with larger budgets.", ""]], "src": "From lairedigital.com/pricing. Priced by quote."},
+    lifeline: {"catalog": "HubSpot", "chip": "Lifeline Standard, 5 DP/mo", "title": "HubSpot Lifeline Standard", "dp": 5, "monthly": true, "lede": "Regular guidance and smaller improvements. Month to month.", "lines": [["Working call", "A 30-minute working call every other week.", ""], ["Hands-on work", "Fixes and updates between calls.", ""]], "src": "Based on lairedigital.com/hubspot-lifeline. Each 30-minute call uses 1 DP."},
+    lifelinepro: {"catalog": "HubSpot", "chip": "Lifeline Pro, 10 DP/mo", "title": "HubSpot Lifeline Pro", "dp": 10, "monthly": true, "lede": "Larger or more complex projects. Month to month.", "lines": [["Working call", "A 30-minute working call every week.", ""], ["Hands-on work", "Room for cleanups, new workflows, reporting and AI agent setup.", ""]], "src": "Based on lairedigital.com/hubspot-lifeline. Each 30-minute call uses 1 DP."},
+    month1: {"catalog": "HubSpot", "chip": "Get your bearings, 10 DP", "title": "Get your bearings (Lifeline Pro month)", "dp": 10, "monthly": false, "lede": "An example Lifeline month.", "lines": [["Week 1", "Kickoff call. Goals, access, priorities", ""], ["Week 2", "Call, plus a full HubSpot portal audit", ""], ["Week 3", "Call to walk through findings and knock out quick wins", ""], ["Week 4", "Call to agree on a prioritized roadmap", ""], ["All month", "Project management and status updates", ""]], "src": "Based on lairedigital.com/hubspot-lifeline. Each 30-minute call uses 1 DP."},
+    month2: {"catalog": "HubSpot", "chip": "Clean up your data, 5 DP", "title": "Clean up your data (Lifeline Standard month)", "dp": 5, "monthly": false, "lede": "An example Lifeline month.", "lines": [["Week 1", "Call to review messy properties and duplicates", ""], ["Week 2", "We clean up properties and merge duplicates", ""], ["Week 3", "Call to confirm changes and review what is left", ""], ["Week 4", "We build workflows to auto-associate contacts, companies and deals", ""], ["All month", "Project management and status updates", ""]], "src": "Based on lairedigital.com/hubspot-lifeline. Each 30-minute call uses 1 DP."},
+    month3: {"catalog": "HubSpot", "chip": "Tune your sales pipeline, 5 DP", "title": "Tune your sales pipeline (Lifeline Standard month)", "dp": 5, "monthly": false, "lede": "An example Lifeline month.", "lines": [["Week 1", "Call to review pipeline stages, deal properties and lead scoring", ""], ["Week 2", "We update the pipeline and lead scoring", ""], ["Week 3", "Call to review changes with your sales team", ""], ["Week 4", "We build deal reports and sales rep views", ""], ["All month", "Project management and status updates", ""]], "src": "Based on lairedigital.com/hubspot-lifeline. Each 30-minute call uses 1 DP."},
+    month4: {"catalog": "HubSpot", "chip": "See your numbers, 5 DP", "title": "See your numbers (Lifeline Standard month)", "dp": 5, "monthly": false, "lede": "An example Lifeline month.", "lines": [["Week 1", "Call to define the KPIs leadership watches", ""], ["Week 2", "We build your reports and dashboards", ""], ["Week 3", "Call to review dashboards and tweak", ""], ["Week 4", "We finalize dashboards and schedule email reports", ""], ["All month", "Project management and status updates", ""]], "src": "Based on lairedigital.com/hubspot-lifeline. Each 30-minute call uses 1 DP."},
+    month5: {"catalog": "HubSpot", "chip": "Automate the busywork, 10 DP", "title": "Automate the busywork (Lifeline Pro month)", "dp": 10, "monthly": false, "lede": "An example Lifeline month.", "lines": [["Week 1", "Call to map manual tasks your team repeats", ""], ["Week 2", "Call, plus we build new workflows", ""], ["Week 3", "Call, plus we review and fix existing workflows", ""], ["Week 4", "Call to test, launch and hand off documentation", ""], ["All month", "Project management and status updates", ""]], "src": "Based on lairedigital.com/hubspot-lifeline. Each 30-minute call uses 1 DP."},
+    month6: {"catalog": "HubSpot", "chip": "Set up HubSpot AI, 10 DP", "title": "Set up HubSpot AI (Lifeline Pro month)", "dp": 10, "monthly": false, "lede": "An example Lifeline month.", "lines": [["Week 1", "Call to pick HubSpot features worth adding, like AI agents", ""], ["Week 2", "Call, plus we set up the new feature", ""], ["Week 3", "Call, plus we test outputs and prep training", ""], ["Week 4", "Team training session and best practices guide", ""], ["All month", "Project management and status updates", ""]], "src": "Based on lairedigital.com/hubspot-lifeline. Each 30-minute call uses 1 DP."},
+    onboarding: {"catalog": "HubSpot", "chip": "HubSpot Onboarding", "title": "HubSpot Onboarding", "dp": null, "monthly": false, "lede": "A guided walkthrough and setup of standard HubSpot tools for new users.", "lines": [["Setup", "Guided walkthrough and setup of standard HubSpot tools.", ""]], "src": "From lairedigital.com/pricing. Priced by quote."},
+    implementation: {"catalog": "HubSpot", "chip": "HubSpot Implementation", "title": "HubSpot Implementation", "dp": null, "monthly": false, "lede": "A custom-built CRM setup for scaling firms.", "lines": [["Build", "Custom CRM architecture, scoped per Hub.", ""]], "src": "From lairedigital.com/pricing. Priced by quote."},
+    crm: {"catalog": "HubSpot", "chip": "CRM Migration", "title": "CRM Migration", "dp": null, "monthly": false, "lede": "Move historical data and deal history from Salesforce, Pipedrive and others.", "lines": [["Migration", "Historical data and deal history moved into HubSpot.", ""]], "src": "From lairedigital.com/pricing. Priced by quote."},
+    integrations: {"catalog": "HubSpot", "chip": "HubSpot Integrations", "title": "HubSpot Integrations", "dp": null, "monthly": false, "lede": "Connect other systems to HubSpot.", "lines": [["Integration", "Scoped per object and per sync direction.", ""]], "src": "From lairedigital.com/pricing. Priced by quote."},
   };
-  Object.entries(PLANS).forEach(([k, p]) => { items["p:" + k] = { key: "p:" + k, n: p.title + " (1 month)", dp: p.dp, catalog: p.catalog, cat: p.cat }; });
+  Object.entries(PLANS).forEach(([k, p]) => { items["p:" + k] = { key: "p:" + k, n: p.title + (p.monthly ? " (1 month)" : ""), dp: p.dp, catalog: p.catalog, cat: p.cat }; });
   let plan = null, category = "";
+
+  function fillPlans() {
+    $("#examples").innerHTML = `<span class="lab">Example plans</span>` + Object.entries(PLANS).filter(([, p]) => p.catalog === catalog)
+      .map(([k, p]) => `<button type="button" class="ex" data-plan="${k}" aria-pressed="${k === plan}">${esc(p.chip)}</button>`).join("");
+  }
 
   function renderPlan() {
     $$("[data-plan]").forEach(b => b.setAttribute("aria-pressed", b.dataset.plan === plan));
     const p = PLANS[plan];
     if (!p) { $("#plan").innerHTML = ""; return; }
     const inCart = cart.has("p:" + plan);
-    $("#plan").innerHTML = `<div class="plan"><div class="plan-head"><div><p class="kicker">${esc(p.kicker)}</p><h2>${esc(p.title)}</h2><p class="lede">${esc(p.lede)}</p></div>
+    $("#plan").innerHTML = `<div class="plan"><div class="plan-head"><div><p class="kicker">${esc(p.catalog)} example</p><h2>${esc(p.title)}</h2><p class="lede">${esc(p.lede)}</p></div>
       <div class="acts"><button type="button" class="btn" data-addplan="${plan}">${inCart ? "In cart" : "Add plan to cart"}</button><button type="button" class="linkbtn" data-plan-close>Close</button></div></div>
       <table><tbody>${p.lines.map(l => `<tr><td>${esc(l[0])}</td><td class="what">${esc(l[1])}</td><td class="dp">${l[2] === "" ? "" : l[2]}</td></tr>`).join("")}</tbody>
-      <tfoot><tr><td>Total</td><td></td><td class="dp">${p.dp} DP/mo</td></tr></tfoot></table>
+      <tfoot><tr><td>Total</td><td></td><td class="dp">${p.dp == null ? "Quote" : p.dp + " DP" + (p.monthly ? "/mo" : "")}</td></tr></tfoot></table>
       <p class="src">${esc(p.src)}</p></div>`;
   }
 
@@ -511,7 +507,7 @@
     const t = e.target.closest("button"); if (!t) return;
     const d = t.dataset;
     if ("tab" in d) { tab = d.tab; fillTabs(); renderTable(); }
-    else if (d.cat) { catalog = d.cat; category = ""; $$("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b === t)); fillCats(); fillTabs(); renderTable(); }
+    else if (d.cat) { catalog = d.cat; category = ""; $$("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b === t)); plan = null; fillCats(); fillTabs(); fillPlans(); renderPlan(); renderTable(); }
     else if (d.plan) { plan = plan === d.plan ? null : d.plan; renderPlan(); }
     else if ("planClose" in d) { plan = null; renderPlan(); }
     else if (d.addplan) { if (!cart.has("p:" + d.addplan)) cart.set("p:" + d.addplan, 1); sync(); open(); }
@@ -531,6 +527,7 @@
   $("#catSel").addEventListener("change", e => { category = e.target.value; renderTable(); });
   fillCats();
   fillTabs();
+  fillPlans();
 
   setView(new URLSearchParams(location.search).get("view") === "internal");
   sync();
