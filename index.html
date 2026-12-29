@@ -35,6 +35,8 @@
 
   .catsel { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 9px 36px 9px 16px; font: inherit; font-size: 14px; font-weight: 700; color: var(--mid); appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233d3642' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; max-width: 260px; }
   .catsel:focus { outline: none; border-color: var(--turq); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 14px; }
+  .tabs[hidden], .catsel[hidden] { display: none; }
   .examples { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-bottom: 14px; font-size: 13px; color: var(--muted); }
   .examples .lab { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; margin-right: 4px; }
   .ex { border: 2px solid var(--turq); background: #fff; color: var(--mid); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 13px; }
@@ -222,6 +224,7 @@
 
 <main>
   <div class="wrap">
+    <div class="tabs" id="tabs" role="group" aria-label="HubSpot areas" hidden></div>
   <div class="examples"><span class="lab">Example plans</span>
     <button type="button" class="ex" data-plan="starter" aria-pressed="false">Marketing Starter, 30 DP/mo</button>
     <button type="button" class="ex" data-plan="lifeline" aria-pressed="false">HubSpot Lifeline Standard, 5 DP/mo</button>
@@ -263,10 +266,13 @@
     const r = { key: "m:" + c.cat + ":" + i.n, catalog: "Marketing", cat: c.cat, n: i.n, dp: i.dp, d: i.d, days: i.days || "", id: "", lvl: "" };
     rows.push(r); items[r.key] = r;
   }));
+  const hubs = [];
   window.HUBSPOT_RAW.trim().split("\n").forEach(line => {
     const [hub, cat, tier, lvl, dp, id, name] = line.split("|");
     const r = { key: "h:" + id, catalog: "HubSpot", cat: "HubSpot " + hub, sub: cat, n: name, dp: Number(dp), d: "", days: "", id, lvl };
     rows.push(r); items[r.key] = r;
+    if (!hubs.includes(hub)) hubs.push(hub);
+    r.hub = hub;
   });
 
   const cols = [
@@ -326,6 +332,16 @@
     $("#catSel").innerHTML = `<option value="">All categories</option>` + cats.map(c => `<option${c === category ? " selected" : ""}>${esc(c)}</option>`).join("");
   }
 
+  // HubSpot section gets one tab per area, matching the services sheet
+  let tab = "";
+  function fillTabs() {
+    const on = catalog === "HubSpot";
+    if (!on) tab = "";
+    $("#tabs").hidden = !on;
+    $("#catSel").hidden = on;
+    $("#tabs").innerHTML = ["", ...hubs].map(h => `<button type="button" class="ex" data-tab="${esc(h)}" aria-pressed="${h === tab}">${esc(h || "All HubSpot")}</button>`).join("");
+  }
+
   let catalog = "all", sort = { col: null, dir: 1 }, stage = "cart";
 
   // Cart: key -> qty, kept in this browser
@@ -337,7 +353,7 @@
 
   function visible() {
     const terms = $(".search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    let list = rows.filter(r => (catalog === "all" || r.catalog === catalog) && (!category || r.cat === category) &&
+    let list = rows.filter(r => (catalog === "all" || r.catalog === catalog) && (!category || r.cat === category) && (!tab || r.hub === tab) &&
       terms.every(t => (r.n + " " + r.cat + " " + (r.sub || "") + " " + r.d + " " + r.id).toLowerCase().includes(t)));
     if (sort.col) {
       const c = cols.find(x => x.k === sort.col);
@@ -489,7 +505,8 @@
     if (th) { const c = th.dataset.col; sort = sort.col === c ? { col: c, dir: -sort.dir } : { col: c, dir: 1 }; return renderTable(); }
     const t = e.target.closest("button"); if (!t) return;
     const d = t.dataset;
-    if (d.cat) { catalog = d.cat; $$("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b === t)); fillCats(); renderTable(); }
+    if ("tab" in d) { tab = d.tab; fillTabs(); renderTable(); }
+    else if (d.cat) { catalog = d.cat; category = ""; $$("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b === t)); fillCats(); fillTabs(); renderTable(); }
     else if (d.plan) { plan = plan === d.plan ? null : d.plan; renderPlan(); }
     else if ("planClose" in d) { plan = null; renderPlan(); }
     else if (d.addplan) { if (!cart.has("p:" + d.addplan)) cart.set("p:" + d.addplan, 1); sync(); open(); }

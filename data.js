@@ -1,7 +1,8 @@
 // LAIRE service menu data.
 // Sources:
 //   LAIRE - Playbook Q2 2026 (current tabs, not OLD/TBD)
-//   HubSpot Master Planning Doc, tab "HubSpot Onboarding Task Catalog  Combined"
+//   Sheet "LAIRE HubSpot services 2027" (tasks, DPs, tabs)
+//   HubSpot Master Planning Doc, tab "Enriched Tasks" (IDs, tier, complexity)
 // Steps are pipe separated. dp = Delivery Points (null = custom quote).
 // days = typical turnaround in days from the Playbook Duration column.
 
@@ -181,203 +182,230 @@ window.PLAYBOOK = [
 // HubSpot onboarding catalog.
 // Line format: Hub|Category|Tier|Complexity|DP|Task ID|Task
 window.HUBSPOT_RAW = `
-General|Account Setup|Starter+|Basic|1|HS-0001|Invite new users, audit existing users
-General|Account Setup|Starter+|Basic|2|HS-0002|Update permissions and permission sets
-General|Account Setup|Starter+|Basic|1|HS-0003|Create and manage teams
-General|Account Setup|Starter+|Basic|1|HS-0004|Customize default language, time zone and currency
-General|Account Setup|Starter+|Basic|2|HS-0005|Set up company branding
-General|Account Setup|Starter+|Basic|1|HS-0006|Turn on data privacy settings
-General|Account Setup|Starter+|Basic|1|HS-0007|Enable and manage AI settings
-General|CRM Basics|Starter+|Basic|2|HS-0161|Basic object overview (contacts, companies, deals, tickets)
-General|CRM Basics|Starter+|Basic|2|HS-0162|Basic record customization
-General|CRM Basics|Starter+|Basic|2|HS-0163|Object custom views
-General|CRM Basics|Starter+|Basic|2|HS-0164|Required fields for entry
-General|CRM Basics|Starter+|Basic|2|HS-0168|Object tagging
-General|CRM Database Setup|Enterprise|Basic|2|HS-0008|Configure standard objects
-General|CRM Database Setup|Starter+|Basic|1|HS-0009|Customize property field types
-General|CRM Database Setup|Starter+|Basic|1|HS-0010|Filter and create saved views
-General|CRM Database Setup|Starter+|Basic|1|HS-0011|Build active and static lists
-General|CRM Database Setup|Professional / Enterprise|Basic|2|HS-0012|Create and use association labels
-General|CRM Database Setup|Starter+|Basic|1|HS-0013|Customize record layout and preview sidebars
-General|CRM Database Setup|Enterprise|Intermediate|4|HS-0088|Configure custom objects
-General|Reporting|Starter+|Basic|1|HS-0014|Pre-built standard reports from the library
-General|Reporting|Starter+|Basic|1|HS-0015|Share and export reports via email or Slack
-General|Reporting|Professional / Enterprise|Intermediate|3|HS-0016|Create custom single and multi-object reports
-General|Reporting|Starter+|Intermediate|3|HS-0017|Build and customize dashboards
-General|Reporting|Starter+|Advanced|5|HS-0018|Tool-specific analytics (emails, forms, feedback)
-General|Reporting|Starter+|Basic|1|HS-0019|Set up tracking code on external pages
-General|Reporting|Professional / Enterprise|Intermediate|4|HS-0020|Set up sales forecasts and revenue goals
-General|Automation|Starter+|Basic|1|HS-0021|Basic automation in forms
-General|Automation|Starter+|Intermediate|3|HS-0022|Pipeline-based automation (deals, tickets, leads)
-General|Automation|Professional / Enterprise|Intermediate|3|HS-0023|Build workflows with enrollment triggers and actions
-General|Automation|Professional / Enterprise|Intermediate|3|HS-0024|Automate record creation and enrichment
-General|Automation|Professional / Enterprise|Basic|2|HS-0025|Connect workflows to Google Sheets
-General|Security & Governance|Starter|Intermediate|3|HS-0174|Super Admin ownership and backup admin process
-General|Security & Governance|Starter|Intermediate|3|HS-0175|Authentication policy: 2FA, SSO and approved login methods
-General|Security & Governance|Starter|Intermediate|3|HS-0176|Configure Security Center and audit log access
-General|Security & Governance|Starter|Intermediate|3|HS-0177|Asset access permissions by team
-General|Security & Governance|Starter|Intermediate|3|HS-0178|Review sensitive data settings
-General|Security & Governance|Starter|Intermediate|3|HS-0179|AI governance policy and approved AI use cases
-Account Management|Account Management|Starter+|Basic|4|HS-0158|Regular weekly sync
-Account Management|Account Management|Starter+|Basic|2|HS-0156|Monthly account management
-Account Management|Account Management|Starter+|Basic|2|HS-0157|Workshop meeting
-Training|Adoption & Enablement|Starter|Intermediate|3|HS-0195|Email logging policy and tracking vs logging training
-Training|Adoption & Enablement|Starter|Intermediate|3|HS-0196|Adoption dashboard for user activity and tool usage
-Training|Adoption & Enablement|Starter|Intermediate|3|HS-0197|Onboarding checklist for project management
-Marketing Hub|Ads|Starter+|Basic|1|HS-0026|Connect Google, Facebook and LinkedIn ad accounts
-Marketing Hub|Ads|Starter+|Intermediate|3|HS-0027|Create audiences and ad campaigns
-Marketing Hub|Ads|Starter+|Basic|2|HS-0172|Basic ad management
-Marketing Hub|Campaigns & Attribution|Starter+|Basic|2|HS-0028|Basic campaigns
-Marketing Hub|Campaigns & Attribution|Starter|Intermediate|4|HS-0186|Enable, validate and troubleshoot ad auto-tracking
-Marketing Hub|Campaigns & Attribution|Starter|Intermediate|3|HS-0187|UTM and campaign naming governance
-Marketing Hub|Campaigns & Attribution|Starter|Intermediate|3|HS-0188|Associate campaigns with HubSpot assets and external pages
-Marketing Hub|Email Marketing|Starter+|Basic|2|HS-0029|Set up email subscription types
-Marketing Hub|Email Marketing|Starter+|Basic|1|HS-0030|Build and send marketing emails
-Marketing Hub|Email Marketing|Professional / Enterprise|Basic|1|HS-0031|A/B test emails
-Marketing Hub|Email Deliverability|Starter|Basic|1|HS-0180|Connect and authenticate email sending domain
-Marketing Hub|Email Deliverability|Starter|Basic|1|HS-0181|Validate DKIM, SPF and DMARC
-Marketing Hub|Email Deliverability|Starter|Intermediate|3|HS-0182|Sender address and from-name governance
-Marketing Hub|Email Deliverability|Starter|Intermediate|3|HS-0183|BIMI readiness for verified brand logo
-Marketing Hub|Email Deliverability|Starter|Intermediate|3|HS-0184|Deliverability baseline and monitoring process
-Marketing Hub|Email Deliverability|Starter|Intermediate|3|HS-0185|Unsubscribe and subscription type governance
-Marketing Hub|Forms & Conversion|Starter+|Basic|1|HS-0032|Create and customize forms
-Marketing Hub|Forms & Conversion|Starter+|Basic|1|HS-0033|Embed forms on HubSpot or external sites
-Marketing Hub|Forms & Conversion|Starter+|Basic|1|HS-0034|Track form submissions and conversions
-Marketing Hub|Forms & Conversion|Starter|Intermediate|2|HS-0189|Multi-step form usage and conversion strategy
-Marketing Hub|Forms & Conversion|Starter|Intermediate|2|HS-0190|Hidden field and source capture strategy
-Marketing Hub|Forms & Conversion|Starter|Intermediate|2|HS-0191|QA embedded forms on external pages
-Marketing Hub|Social Media|Starter+|Basic|1|HS-0035|Connect social accounts
-Marketing Hub|Social Media|Starter+|Basic|1|HS-0036|Create, schedule and publish social posts
-Marketing Hub|Social Media|Starter+|Basic|1|HS-0037|Monitor social inbox streams
-Marketing Hub|Personalization|Starter+|Basic|2|HS-0171|Basic personalization tokens
-Sales Hub|Calling|Starter+|Basic|2|HS-0038|Enable HubSpot or third-party calling
-Sales Hub|Calling|Starter+|Basic|1|HS-0039|Record and review calls
-Sales Hub|Calling|Professional / Enterprise|Basic|1|HS-0040|Basic call playbooks
-Sales Hub|Pipeline & Lifecycle|Starter+|Basic|2|HS-0041|Customize deal pipelines and stages
-Sales Hub|Pipeline & Lifecycle|Starter+|Basic|2|HS-0166|Basic pipeline, stage, deal and lifecycle setup
-Sales Hub|Meetings|Starter+|Basic|1|HS-0042|Create and share scheduling pages
-Sales Hub|Meetings|Starter+|Basic|1|HS-0043|Log meetings from records
-Sales Hub|Email & Calendar|Starter+|Basic|1|HS-0159|Connect Gmail/Outlook inbox and calendar, email health reporting
-Sales Hub|Sales Enablement|Starter+|Basic|1|HS-0044|Install and use HubSpot Sales extensions
-Sales Hub|Sales Enablement|Starter+|Basic|1|HS-0045|Build email templates and snippets
-Sales Hub|Sales Enablement|Starter+|Basic|2|HS-0160|Basic templates and snippets
-Sales Hub|Sales Workspace|Starter+|Basic|2|HS-0046|Notifications for lead revisit alerts
-Sales Hub|Sales Workspace|Starter+|Basic|1|HS-0047|Basic sales workspace
-Sales Hub|Sequences|Professional / Enterprise|Intermediate|3|HS-0048|Create and manage sequences
-Sales Hub|Sequences|Professional / Enterprise|Intermediate|3|HS-0049|Enroll contacts in sequences
-Service Hub|Chat|Starter+|Basic|1|HS-0050|Live chat and bot flows for support
-Service Hub|Chat|Starter+|Basic|2|HS-0165|Basic chatbot and live chat
-Service Hub|Customer Feedback|Professional / Enterprise|Basic|1|HS-0051|Customer satisfaction and NPS surveys
-Service Hub|Inbox & Help Desk|Starter+|Basic|2|HS-0052|Set up Conversations Inbox and connect channels
-Service Hub|Inbox & Help Desk|Starter+|Basic|1|HS-0053|Track conversations and ticket resolution
-Service Hub|Knowledge Base|Professional / Enterprise|Basic|2|HS-0054|Configure knowledge base
-Service Hub|Ticketing|Starter+|Basic|2|HS-0055|Edit ticket pipelines and statuses
-Content Hub|AI & Content Remix|Starter+|Basic|1|HS-0056|AI (Breeze) for content generation
-Content Hub|AI & Content Remix|Starter+|Basic|1|HS-0057|Repurpose content with content remix
-Content Hub|Blog|Starter+|Basic|1|HS-0058|Blog settings and authors
-Content Hub|Blog|Starter+|Basic|1|HS-0059|Blog subscription notifications
-Content Hub|Domains|Starter+|Basic|2|HS-0060|Connect domain and subdomains
-Content Hub|Domains|Starter+|Basic|2|HS-0167|Branded domain setup for CMS pages
-Content Hub|Files & Media|Starter+|Basic|1|HS-0061|Upload and manage images and video
-Content Hub|Optimization & Testing|Professional / Enterprise|Basic|1|HS-0062|Smart content and A/B testing
-Content Hub|SEO|Starter+|Basic|1|HS-0063|Optimize content with HubSpot SEO recommendations
-Content Hub|SEO|Starter+|Basic|1|HS-0064|Set up topic clusters
-Content Hub|SEO|Starter+|Basic|2|HS-0173|Basic SEO recommendations
-Content Hub|Themes & Templates|Starter+|Intermediate|3|HS-0065|Theme, templates and page layouts
-Content Hub|Website & Landing Pages|Starter+|Basic|2|HS-0066|Basic website pages, landing pages, KB articles or blog posts
-Content Hub|Analytics|Starter+|Basic|2|HS-0170|Basic website analytics
-Commerce Hub|Commerce Setup|Starter+|Intermediate|3|HS-0067|Enable quotes, invoices and payments
-Commerce Hub|Commerce Setup|Starter+|Intermediate|3|HS-0068|Configure payments and payment methods
-Commerce Hub|Commerce Setup|Starter+|Basic|2|HS-0169|Multiple currencies
-Commerce Hub|Products & Pricing|Starter+|Basic|1|HS-0069|Create product library
-Commerce Hub|Products & Pricing|Starter+|Intermediate|3|HS-0070|Multi-currency pricing
-Commerce Hub|Quotes & CPQ|Professional / Enterprise|Basic|1|HS-0071|Customize quote templates
-Commerce Hub|Quotes & CPQ|Professional / Enterprise|Intermediate|3|HS-0072|Quote approval workflows
-Commerce Hub|Quotes & CPQ|Starter+|Basic|2|HS-0073|Connect quotes to deal stages
-Commerce Hub|Subscriptions & Billing|Starter+|Intermediate|3|HS-0074|Subscriptions and recurring billing
-Commerce Hub|Subscriptions & Billing|Starter+|Intermediate|3|HS-0075|Revenue recognition tracking
-Data Hub|Data Governance|Review Subscription|Basic|2|HS-0076|Data standards and naming conventions
-Data Hub|Data Governance|Review Subscription|Advanced|5|HS-0077|Data validation rules
-Data Hub|Data Governance|Review Subscription|Intermediate|3|HS-0078|Required property logic
-Data Hub|Data Governance|Review Subscription|Advanced|5|HS-0079|Duplicate management rules
-Data Hub|Data Governance|Review Subscription|Basic|2|HS-0080|Audit unused properties
-Data Hub|Data Governance|Review Subscription|Intermediate|3|HS-0081|Lifecycle stage enforcement
-Data Hub|Data Quality Automation|Review Subscription|Basic|2|HS-0082|Standardize field formats (phone, country, state)
-Data Hub|Data Quality Automation|Review Subscription|Advanced|5|HS-0089|Stale record policy and archiving
-Data Hub|Data Sync & Data Sets|Review Subscription|Basic|2|HS-0083|Connect external data sources
-Data Hub|Data Sync & Data Sets|Review Subscription|Basic|2|HS-0084|Data sync mappings and rules
-Data Hub|Data Sync & Data Sets|Review Subscription|Basic|1|HS-0085|Normalize field mappings
-Data Hub|Data Sync & Data Sets|Review Subscription|Intermediate|3|HS-0086|Calculated properties
-Data Hub|Data Sync & Data Sets|Review Subscription|Basic|1|HS-0087|Rollup properties
-Data Hub|Advanced Data Modeling|Review Subscription|Advanced|5|HS-0090|Object relationship and association architecture
-Data Hub|Advanced Data Modeling|Review Subscription|Advanced|5|HS-0091|Parent/child company hierarchy
-Data Hub|Advanced Data Modeling|Enterprise|Advanced|5|HS-0092|Multi-object reporting datasets
-Data Hub|CRM Architecture & Governance|Starter|Intermediate|3|HS-0093|Required properties by lifecycle and pipeline stage
-Data Hub|CRM Architecture & Governance|Starter|Intermediate|3|HS-0094|Property naming conventions and group structure
-Data Hub|CRM Architecture & Governance|Starter|Intermediate|3|HS-0095|Document protected default properties
-Data Hub|CRM Architecture & Governance|Starter|Intermediate|3|HS-0096|Unique ID strategy for imports and integrations
-Data Hub|CRM Architecture & Governance|Starter|Intermediate|3|HS-0097|Lifecycle stage governance and rollback rules
-Data Hub|CRM Architecture & Governance|Starter|Intermediate|3|HS-0098|Record ownership assignment rules
-Reporting|Executive Reporting & BI|Starter|Intermediate|3|HS-0192|Assess Snowflake Data Share or warehouse reporting
-Reporting|Executive Reporting & BI|Starter|Intermediate|3|HS-0193|Executive KPI dictionary
-Reporting|Executive Reporting & BI|Starter|Intermediate|3|HS-0194|Report filter rules and dashboard QA checklist
-Integrations|Native Integrations|Professional / Enterprise|Advanced|5|HS-0099|Connect Salesforce
-Integrations|Native Integrations|Review Subscription|Advanced|5|HS-0100|Connect Airtable
-Integrations|Native Integrations|Review Subscription|Advanced|5|HS-0101|Connect Shopify
-Integrations|Native Integrations|Review Subscription|Advanced|5|HS-0102|Connect QuickBooks
-Integrations|Native Integrations|Review Subscription|Advanced|5|HS-0103|Connect Microsoft Teams
-Integrations|Native Integrations|Review Subscription|Advanced|5|HS-0104|Connect Slack
-Integrations|Native Integrations|Review Subscription|Advanced|5|HS-0105|Connect Zoom
-Integrations|Native Integrations|Review Subscription|Advanced|5|HS-0106|Connect Google Workspace or Outlook
-Integrations|Native Integrations|Review Subscription|Advanced|5|HS-0107|Connect another native integration
-Integrations|Middleware / iPaaS|Review Subscription|Advanced|5|HS-0108|Configure Make scenarios
-Integrations|Middleware / iPaaS|Professional / Enterprise|Advanced|5|HS-0109|Configure Zapier workflows
-Integrations|Middleware / iPaaS|Review Subscription|Advanced|5|HS-0110|Connect Hightouch
-Integrations|Middleware / iPaaS|Review Subscription|Basic|2|HS-0111|Define sync logic
-Integrations|Middleware / iPaaS|Review Subscription|Intermediate|4|HS-0112|Error monitoring
-Integrations|Middleware / iPaaS|Review Subscription|Intermediate|4|HS-0113|Logging and retry logic
-Integrations|API & Custom Integrations|Review Subscription|Basic|1|HS-0114|Private app tokens
-Integrations|API & Custom Integrations|Review Subscription|Intermediate|4|HS-0115|Define API scopes
-Integrations|API & Custom Integrations|Review Subscription|Intermediate|3|HS-0116|Map object schemas
-Integrations|API & Custom Integrations|Review Subscription|Advanced|6|HS-0117|Configure data warehouse
-Integrations|API & Custom Integrations|Review Subscription|Advanced|5|HS-0118|Webhook subscriptions
-Integrations|API & Custom Integrations|Review Subscription|Advanced|5|HS-0119|Test connections
-Integrations|API & Custom Integrations|Review Subscription|Advanced|5|HS-0120|Rate limit protections
-Integrations|Integration Governance|Review Subscription|Intermediate|3|HS-0121|System of record per object
-Integrations|Integration Governance|Review Subscription|Intermediate|3|HS-0122|Sync conflict resolution rules
-Integrations|Integration Governance|Review Subscription|Advanced|5|HS-0123|Sandbox testing plan
-Integrations|Integration Governance|Review Subscription|Advanced|6|HS-0124|Field mapping matrix
-Integrations|Integration Governance|Review Subscription|Advanced|5|HS-0125|Monitoring dashboards
-Integrations|Integration Governance|Starter|Intermediate|1|HS-0126|Document integration owner and vendor support path
-Integrations|Integration Governance|Starter|Intermediate|3|HS-0127|Sync error triage process
-Integrations|Integration Governance|Starter|Intermediate|3|HS-0128|Track integration API usage and limits
-Integrations|Integration Governance|Starter|Intermediate|3|HS-0129|Connected app decommissioning process
-Migration|Pre-Migration Planning|Review Subscription|Intermediate|3|HS-0130|Audit source CRM
-Migration|Pre-Migration Planning|Review Subscription|Intermediate|3|HS-0131|Inventory source objects, fields and dependencies
-Migration|Pre-Migration Planning|Review Subscription|Intermediate|3|HS-0132|Migration mapping workbook and import spec
-Migration|Pre-Migration Planning|Review Subscription|Intermediate|3|HS-0133|Duplicate handling per object
-Migration|Pre-Migration Planning|Review Subscription|Intermediate|3|HS-0134|Ownership transfer plan
-Migration|Schema Migration|Review Subscription|Intermediate|3|HS-0135|Recreate properties
-Migration|Schema Migration|Review Subscription|Intermediate|3|HS-0136|Recreate pipelines
-Migration|Schema Migration|Review Subscription|Intermediate|3|HS-0137|Recreate lifecycle stages
-Migration|Schema Migration|Enterprise|Intermediate|3|HS-0138|Rebuild custom objects
-Migration|Schema Migration|Review Subscription|Intermediate|3|HS-0139|Rebuild automation logic
-Migration|Data Migration|Review Subscription|Intermediate|3|HS-0140|Clean and normalize source data
-Migration|Data Migration|Review Subscription|Intermediate|3|HS-0141|Import contacts and companies
-Migration|Data Migration|Review Subscription|Intermediate|3|HS-0142|Import deals and tickets
-Migration|Data Migration|Review Subscription|Intermediate|3|HS-0143|Import notes and activities
-Migration|Data Migration|Review Subscription|Intermediate|3|HS-0144|Validate associations
-Migration|Asset Migration|Review Subscription|Intermediate|3|HS-0145|Migrate lists
-Migration|Asset Migration|Review Subscription|Intermediate|3|HS-0146|Migrate forms
-Migration|Asset Migration|Review Subscription|Intermediate|3|HS-0147|Migrate email templates
-Migration|Asset Migration|Review Subscription|Intermediate|3|HS-0148|Migrate landing pages
-Migration|Asset Migration|Review Subscription|Intermediate|3|HS-0149|Migrate CMS assets
-Migration|Import Planning & QA|Starter|Intermediate|3|HS-0154|Import error remediation and rollback plan
-Migration|Import Planning & QA|Starter|Intermediate|3|HS-0155|Sample import test batch
-Migration|QA & Go-Live|Review Subscription|Intermediate|4|HS-0150|Record count reconciliation
-Migration|QA & Go-Live|Review Subscription|Intermediate|3|HS-0151|Field validation testing
-Migration|QA & Go-Live|Review Subscription|Intermediate|3|HS-0152|Integration re-validation
-Migration|QA & Go-Live|Review Subscription|Intermediate|4|HS-0153|Final go-live checklist
+Communication & strategy|Account management|Starter+|Basic|2|HS-0183|Monthly account management
+Communication & strategy|Account management|Starter+|Basic|2|HS-0184|Workshop meeting
+Communication & strategy|Account management|||4|HS-X002|Weekly recurring sync (monthly)
+General|Account setup|Starter+|Basic|1|HS-0001|Invite new users, audit existing users
+General|Account setup|Starter+|Basic|2|HS-0002|Update permissions and sets
+General|Account setup|Starter+|Basic|1|HS-0003|Create/manage teams
+General|Account setup|Starter+|Basic|1|HS-0004|Customize default language, time zone, and currency
+General|Account setup|Starter+|Basic|1|HS-0005|Set up company branding
+General|Account setup|Starter+|Basic|1|HS-0006|Turn on data privacy settings
+General|Account setup|Starter+|Basic|1|HS-0007|Enable and manage AI settings
+General|Automation tasks|Starter+|Intermediate|1|HS-0023|Basic automation in forms
+General|Automation tasks|Starter+|Basic|1|HS-0024|Create tasks or notifications based on submissions
+General|Automation tasks|Starter+|Intermediate|3|HS-0025|Build workflows with enrollment triggers, actions, and pipeline-based automation (deals, tickets, leads) (up to 3, additional scoped separately)
+General|Automation tasks|Starter+|Basic|2|HS-0028|Automate record creation and enrichment
+General|Automation tasks|Professional / Enterprise|Intermediate|3|HS-0029|Connect workflows to Google Sheets (up to 3, additional scoped separately)
+General|Automation tasks|Professional / Enterprise|Intermediate|3|HS-0030|Test and troubleshoot workflows
+General|CRM basics|Starter+|Basic|4|HS-0193|Basic record customization
+General|CRM basics|Starter+|Basic|2|HS-0195|Required fields for entry
+General|CRM basics|Starter+|Basic|2|HS-0200|Object tagging
+General|CRM database setup|Enterprise|Advanced|4|HS-0008|Configure standard/custom objects
+General|CRM database setup|Starter+|Basic|2|HS-0010|Customize property field types
+General|CRM database setup|Starter+|Basic|2|HS-0011|Filter and create saved views
+General|CRM database setup|Starter+|Basic|2|HS-0012|Build active/static lists
+General|CRM database setup|Professional / Enterprise|Advanced|1|HS-0013|Create/use association labels
+General|CRM database setup|Starter+|Basic|2|HS-0014|Customize record layout and preview sidebars
+General|Fundamentals|Starter+|Basic|2|HS-0201|Multiple currencies
+General|Reporting tasks|Starter+|Intermediate|1|HS-0015|Pre-built standard reports from the library
+General|Reporting tasks|Starter+|Intermediate|1|HS-0016|Share/export reports via email or Slack
+General|Reporting tasks|Professional / Enterprise|Intermediate|3|HS-0017|Create custom single/multi-object reports
+General|Reporting tasks|Starter+|Intermediate|3|HS-0018|Build and customize dashboards
+General|Reporting tasks|Starter+|Intermediate|3|HS-0019|Add filters and external content to dashboards
+General|Reporting tasks|Starter+|Intermediate|3|HS-0020|Review built-in analytics for emails, forms, feedback and other tools
+General|Reporting tasks|Starter+|Basic|2|HS-0021|Set up tracking code on external pages
+General|Reporting tasks|Professional / Enterprise|Basic|2|HS-0022|Set up sales forecasts and revenue goals
+General|Security & governance|Starter|Intermediate|3|HS-0206|Define super admin ownership and backup admin process
+General|Security & governance|Starter|Intermediate|3|HS-0207|Set up two-factor authentication or single sign-on requirements
+General|Security & governance|Starter|Intermediate|3|HS-0208|Configure Security Center access and audit log access
+General|Security & governance|Starter|Intermediate|3|HS-0209|Define asset access permissions by team
+General|Security & governance|Starter|Intermediate|3|HS-0210|Review Sensitive Data settings and recommendations
+General|Security & governance|Starter|Intermediate|3|HS-0211|Create AI governance policy and approved AI use cases
+General|Security & governance|Starter|Intermediate|3|HS-0212|Configure passkey/login method policy
+Integrations|API & custom integrations|Review Subscription|Advanced|1|HS-0141|Create private app tokens
+Integrations|API & custom integrations|Review Subscription|Advanced|4|HS-0142|Define API scopes
+Integrations|API & custom integrations|Review Subscription|Advanced|3|HS-0143|Map object schemas
+Integrations|API & custom integrations|Review Subscription|Advanced|6|HS-0144|Configure data warehouse
+Integrations|API & custom integrations|Review Subscription|Advanced|4|HS-0145|Configure webhook subscriptions
+Integrations|API & custom integrations|Review Subscription|Advanced|4|HS-0146|Test connections
+Integrations|API & custom integrations|Review Subscription|Advanced|4|HS-0147|Set rate limit protections
+Integrations|Integration governance|Review Subscription|Advanced|3|HS-0148|Define system of record per object
+Integrations|Integration governance|Review Subscription|Advanced|2|HS-0149|Create sync conflict resolution rules
+Integrations|Integration governance|Review Subscription|Advanced|4|HS-0150|Establish sandbox testing plan
+Integrations|Integration governance|Review Subscription|Advanced|6|HS-0151|Document field mapping matrix
+Integrations|Integration governance|Review Subscription|Advanced|4|HS-0152|Create monitoring dashboards (up to 3, additional scoped separately)
+Integrations|Integration governance|Starter|Intermediate|1|HS-0244|Document integration owner and vendor support path
+Integrations|Integration governance|Starter|Intermediate|3|HS-0245|Define sync error triage process for Salesforce or major integrations
+Integrations|Integration governance|Starter|Intermediate|3|HS-0246|Track integration API usage and limits
+Integrations|Integration governance|Starter|Intermediate|3|HS-0247|Define connected app removal and decommissioning process
+Integrations|Middleware/integration platform as a service|Review Subscription|Advanced|4|HS-0135|Configure Make (Integromat) scenarios
+Integrations|Middleware/integration platform as a service|Professional / Enterprise|Advanced|4|HS-0136|Configure Zapier workflows
+Integrations|Middleware/integration platform as a service|Review Subscription|Advanced|4|HS-0137|Connect Hightouch
+Integrations|Middleware/integration platform as a service|Review Subscription|Advanced|2|HS-0138|Define sync logic
+Integrations|Middleware/integration platform as a service|Review Subscription|Advanced|4|HS-0139|Set up error monitoring
+Integrations|Middleware/integration platform as a service|Review Subscription|Advanced|4|HS-0140|Configure logging & retry logic
+Integrations|Native integrations|Professional / Enterprise|Advanced|4|HS-0126|Connect Salesforce
+Integrations|Native integrations|Review Subscription|Advanced|4|HS-0127|Connect Airtable
+Integrations|Native integrations|Review Subscription|Advanced|4|HS-0128|Connect Shopify
+Integrations|Native integrations|Review Subscription|Advanced|4|HS-0129|Connect QuickBooks
+Integrations|Native integrations|Review Subscription|Advanced|5|HS-0130|Connect Microsoft Teams and troubleshoot
+Integrations|Native integrations|Review Subscription|Advanced|4|HS-0131|Connect Slack
+Integrations|Native integrations|Review Subscription|Advanced|4|HS-0132|Connect Zoom
+Integrations|Native integrations|Review Subscription|Advanced|5|HS-0133|Connect Google Workspace/Outlook
+Integrations|Native integrations|Review Subscription|Advanced|4|HS-0134|Connect other native integration apps
+Migration|Asset migration|Review Subscription|Advanced|3|HS-0171|Migrate lists (up to 3, additional scoped separately)
+Migration|Asset migration|Review Subscription|Advanced|3|HS-0173|Migrate forms (up to 3, additional scoped separately)
+Migration|Asset migration|Review Subscription|Advanced|3|HS-0174|Migrate email templates (up to 3, additional scoped separately)
+Migration|Asset migration|Review Subscription|Advanced|3|HS-0175|Migrate landing pages (up to 3, additional scoped separately)
+Migration|Asset migration|Review Subscription|Advanced|3|HS-0176|Migrate content management system assets (up to 3, additional scoped separately)
+Migration|Data migration|Review Subscription|Advanced|3|HS-0165|Clean source data
+Migration|Data migration|Review Subscription|Advanced|1|HS-0166|Normalize formats
+Migration|Data migration|Review Subscription|Advanced|3|HS-0167|Import contacts/companies
+Migration|Data migration|Review Subscription|Advanced|3|HS-0168|Import deals/tickets
+Migration|Data migration|Review Subscription|Advanced|3|HS-0169|Import notes & activities
+Migration|Data migration|Review Subscription|Advanced|3|HS-0170|Validate associations
+Migration|Import planning & quality assurance|Starter|Intermediate|2|HS-0227|Create import formatting requirements checklist
+Migration|Import planning & quality assurance|Starter|Intermediate|3|HS-0228|Build import error review and remediation process
+Migration|Import planning & quality assurance|Starter|Intermediate|2|HS-0229|Create sample import test batch before full migration
+Migration|Import planning & quality assurance|Starter|Intermediate|2|HS-0230|Validate single-object versus multi-object import approach
+Migration|Import planning & quality assurance|Starter|Intermediate|2|HS-0231|Document deduplication method for each import object
+Migration|Import planning & quality assurance|Starter|Intermediate|2|HS-0232|Create rollback plan for failed migration batches
+Migration|Pre-migration planning|Review Subscription|Advanced|3|HS-0153|Audit source CRM
+Migration|Pre-migration planning|Review Subscription|Advanced|3|HS-0154|Identify objects & dependencies
+Migration|Pre-migration planning|Review Subscription|Advanced|3|HS-0155|Export data structure
+Migration|Pre-migration planning|Review Subscription|Advanced|3|HS-0156|Create migration mapping workbook
+Migration|Pre-migration planning|Review Subscription|Advanced|3|HS-0157|Define duplicate handling strategy
+Migration|Pre-migration planning|Review Subscription|Advanced|3|HS-0158|Define ownership transfer plan
+Migration|Quality assurance & go-live|Review Subscription|Advanced|4|HS-0177|Record count reconciliation
+Migration|Quality assurance & go-live|Review Subscription|Advanced|3|HS-0178|Field validation testing
+Migration|Quality assurance & go-live|Review Subscription|Advanced|3|HS-0180|Integration re-validation
+Migration|Quality assurance & go-live|Review Subscription|Advanced|4|HS-0182|Final go-live checklist
+Migration|Schema migration|Review Subscription|Advanced|3|HS-0159|Recreate properties
+Migration|Schema migration|Review Subscription|Advanced|2|HS-0160|Recreate pipelines
+Migration|Schema migration|Review Subscription|Advanced|3|HS-0161|Recreate lifecycle stages
+Migration|Schema migration|Enterprise|Advanced|3|HS-0162|Rebuild custom objects
+Migration|Schema migration|Review Subscription|Advanced|3|HS-0164|Rebuild automation logic
+Reporting|Executive reporting & business intelligence|Starter|Intermediate|1|HS-0248|Assess need for Snowflake Data Share or external warehouse reporting
+Reporting|Executive reporting & business intelligence|Starter|Intermediate|1|HS-0249|Define executive KPI dictionary
+Reporting|Executive reporting & business intelligence|Starter|Intermediate|1|HS-0250|Document report filters and exclusion rules
+Reporting|Executive reporting & business intelligence|Starter|Intermediate|1|HS-0251|Create dashboard quality assurance checklist for source data and filters
+Training|Adoption & enablement|Starter|Intermediate|2|HS-0252|Train users on sales email tracking versus logging behavior
+Training|Adoption & enablement|Starter|Intermediate|3|HS-0253|Define one-to-one email logging policy
+Training|Adoption & enablement|Starter|Intermediate|3|HS-0254|Create adoption dashboard for user activity and tool usage (up to 3, additional scoped separately)
+Training|Adoption & enablement|Starter|Intermediate|3|HS-0255|Create onboarding checklist for project management
+Content Hub|AI & content remix|Starter / Professional / Enterprise|Basic|2|HS-0083|Basic AI (Breeze) for content generation
+Content Hub|AI & content remix|Starter / Professional / Enterprise|Basic|2|HS-0084|Repurpose content with content remix
+Content Hub|Blog|Starter / Professional / Enterprise|Basic|2|HS-0081|Customize blog settings and authors
+Content Hub|Blog|Starter / Professional / Enterprise|Basic|2|HS-0082|Blog subscription notifications
+Content Hub|Content analytics|Starter / Professional / Enterprise|Basic|2|HS-0086|Analyze traffic with HubSpot analytics or Google Analytics
+Content Hub|Domains|Starter / Professional / Enterprise|Intermediate|2|HS-0080|Connect domain and subdomains
+Content Hub|Domains|Starter+|Intermediate|2|HS-0199|Branded domain setup for content management system pages
+Content Hub|Files & media|Starter / Professional / Enterprise|Basic|2|HS-0079|Upload and manage images/videos
+Content Hub|Optimization & testing|Professional / Enterprise|Basic|2|HS-0085|Use smart content and A/B testing
+Content Hub|SEO & AEO|Starter / Professional / Enterprise|Basic|2|HS-0087|Optimize content with HubSpot SEO and AEO recommendations
+Content Hub|SEO & AEO|Starter / Professional / Enterprise|Basic|2|HS-0088|Set up topic clusters
+Content Hub|SEO & AEO|Starter+|Basic|2|HS-0205|Basic SEO and AEO recommendations
+Content Hub|Themes & templates|Starter / Professional / Enterprise|Basic|2|HS-0076|Choose a theme or build templates (up to 3, additional scoped separately)
+Content Hub|Themes & templates|Starter / Professional / Enterprise|Basic|2|HS-0077|Customize theme settings and page layouts
+Content Hub|Website & landing pages|Starter / Professional / Enterprise|Basic|4|HS-0078|Website pages, landing pages, knowledge base articles or blog posts (up to 3, additional scoped separately)
+Revenue Hub|Commerce setup|Starter / Professional / Enterprise|Intermediate|3|HS-0089|Enable commerce tools (quotes, invoices, payments)
+Revenue Hub|Commerce setup|Starter / Professional / Enterprise|Intermediate|3|HS-0090|Configure Stripe/HubSpot payments
+Revenue Hub|Commerce setup|Starter / Professional / Enterprise|Basic|2|HS-0091|Set up payment methods (Automated Clearing House bank transfer, card)
+Revenue Hub|Products & pricing|Starter / Professional / Enterprise|Basic|2|HS-0092|Create product library (up to 25 products, additional scoped separately)
+Revenue Hub|Products & pricing|Starter / Professional / Enterprise|Basic|2|HS-0093|Configure recurring billing
+Revenue Hub|Products & pricing|Starter / Professional / Enterprise|Basic|2|HS-0094|Manage multi-currency pricing
+Revenue Hub|Quotes (configure, price, quote)|Professional / Enterprise|Intermediate|3|HS-0096|Configure approval workflows
+Revenue Hub|Quotes (configure, price, quote)|Professional / Enterprise|Basic|3|HS-0095|Customize quote templates (up to 3, additional scoped separately)
+Revenue Hub|Quotes (configure, price, quote)|Starter / Professional / Enterprise|Intermediate|3|HS-0098|Connect quotes to deal stages
+Revenue Hub|Subscriptions & billing|Starter / Professional / Enterprise|Basic|2|HS-0099|Configure subscription objects
+Revenue Hub|Subscriptions & billing|Professional / Enterprise|Intermediate|3|HS-0100|Automate renewal workflows (up to 3, additional scoped separately)
+Revenue Hub|Subscriptions & billing|Starter / Professional / Enterprise|Basic|2|HS-0101|Revenue recognition tracking
+Revenue Hub|Subscriptions & billing|Starter / Professional / Enterprise|Intermediate|3|HS-0102|Billing reporting dashboards (up to 3, additional scoped separately)
+Data Hub|Advanced data modeling|Enterprise|Advanced|4|HS-0121|Configure custom objects
+Data Hub|Advanced data modeling|Review Subscription|Advanced|4|HS-0124|Define object relationship architecture
+Data Hub|Advanced data modeling|Review Subscription|Advanced|4|HS-0123|Set up parent/child company hierarchy
+Data Hub|Advanced data modeling|Enterprise|Advanced|4|HS-0125|Build multi-object reporting datasets
+Data Hub|CRM architecture & governance|Starter|Intermediate|3|HS-0219|Define required properties by lifecycle stage and pipeline stage
+Data Hub|CRM architecture & governance|Starter|Intermediate|3|HS-0220|Create property naming conventions and property group structure
+Data Hub|CRM architecture & governance|Starter|Intermediate|3|HS-0221|Document default properties that should not be edited or overwritten
+Data Hub|CRM architecture & governance|Starter|Intermediate|3|HS-0222|Create unique ID strategy for imports and integrations
+Data Hub|CRM architecture & governance|Starter|Intermediate|3|HS-0223|Define association strategy for multi-object imports
+Data Hub|CRM architecture & governance|Starter|Intermediate|3|HS-0224|Create lifecycle stage governance and rollback rules
+Data Hub|CRM architecture & governance|Starter|Intermediate|3|HS-0225|Define record ownership assignment and reassignment rules
+Data Hub|CRM architecture & governance|Starter|Intermediate|3|HS-0226|Define archived/stale record policy by object
+Data Hub|Data governance|Review Subscription|Advanced|4|HS-0103|Define data standards & naming conventions
+Data Hub|Data governance|Review Subscription|Advanced|4|HS-0104|Create data validation rules
+Data Hub|Data governance|Review Subscription|Advanced|4|HS-0105|Set required property logic
+Data Hub|Data governance|Review Subscription|Advanced|4|HS-0106|Configure duplicate management rules
+Data Hub|Data governance|Review Subscription|Advanced|4|HS-0107|Audit unused properties
+Data Hub|Data governance|Review Subscription|Advanced|4|HS-0108|Manage lifecycle stage enforcement
+Data Hub|Data quality automation|Professional / Enterprise|Advanced|4|HS-0115|Create enrichment workflows
+Data Hub|Data quality automation|Professional / Enterprise|Advanced|4|HS-0119|Deduplication workflows
+Data Hub|Data quality automation|Review Subscription|Advanced|4|HS-0116|Standardize country/state formats
+Data Hub|Data quality automation|Review Subscription|Advanced|4|HS-0117|Auto-format phone numbers
+Data Hub|Data quality automation|Review Subscription|Advanced|4|HS-0118|Automate owner assignment rules
+Data Hub|Data quality automation|Review Subscription|Advanced|4|HS-0120|Archive stale records
+Data Hub|Data sync & data sets|Review Subscription|Advanced|4|HS-0109|Connect external data sources
+Data Hub|Data sync & data sets|Review Subscription|Advanced|4|HS-0110|Configure data sync mappings
+Data Hub|Data sync & data sets|Review Subscription|Advanced|4|HS-0111|Normalize field mappings
+Data Hub|Data sync & data sets|Review Subscription|Advanced|4|HS-0112|Manage bi-directional sync rules
+Data Hub|Data sync & data sets|Review Subscription|Advanced|4|HS-0113|Create calculated properties
+Data Hub|Data sync & data sets|Review Subscription|Advanced|4|HS-0114|Build rollup properties
+Marketing Hub|Ads|Starter+|Basic|2|HS-0031|Connect Google, Facebook, LinkedIn ad accounts
+Marketing Hub|Ads|Starter+|Intermediate|3|HS-0032|Create audiences and ad campaigns
+Marketing Hub|Ads|Starter+|Basic|2|HS-0204|Optimize ad management in HubSpot
+Marketing Hub|Campaigns & attribution|Starter+|Intermediate|3|HS-0044|Basic campaigns
+Marketing Hub|Campaigns & attribution|Starter|Intermediate|3|HS-0233|Enable and validate ad auto-tracking settings
+Marketing Hub|Campaigns & attribution|Starter|Intermediate|3|HS-0234|Define UTM governance for paid and organic campaigns
+Marketing Hub|Campaigns & attribution|Starter|Intermediate|3|HS-0235|Validate LinkedIn auto-tracking behavior
+Marketing Hub|Campaigns & attribution|Starter|Intermediate|3|HS-0236|Associate campaigns with HubSpot assets and external pages
+Marketing Hub|Campaigns & attribution|Starter|Intermediate|3|HS-0237|Define campaign hierarchy and naming conventions
+Marketing Hub|Campaigns & attribution|Starter|Intermediate|3|HS-0238|Create ad tracking troubleshooting checklist
+Marketing Hub|Email deliverability|Starter|Intermediate|1|HS-0213|Connect your marketing email sending domain in HubSpot
+Marketing Hub|Email deliverability|Starter|Intermediate|3|HS-0214|Add and validate DKIM, SPF and DMARC records with your domain host
+Marketing Hub|Email deliverability|Starter|Intermediate|3|HS-0215|Document sender address and From-name governance
+Marketing Hub|Email deliverability|Starter|Intermediate|3|HS-0216|Review BIMI readiness for verified brand logo in email
+Marketing Hub|Email deliverability|Starter|Intermediate|3|HS-0217|Create email deliverability baseline and monitoring process
+Marketing Hub|Email deliverability|Starter|Intermediate|3|HS-0218|Define unsubscribe and subscription type governance
+Marketing Hub|Email marketing|Starter+|Intermediate|1|HS-0041|Set up email subscription types
+Marketing Hub|Email marketing|Starter+|Intermediate|1|HS-0042|Create custom marketing email templates (up to 3, additional scoped separately)
+Marketing Hub|Forms & conversion|Starter+|Intermediate|1|HS-0033|Create and customize forms (up to 3, additional scoped separately)
+Marketing Hub|Forms & conversion|Starter+|Intermediate|1|HS-0034|Embed forms on HubSpot or external sites (up to 3, additional scoped separately)
+Marketing Hub|Forms & conversion|Starter|Intermediate|2|HS-0239|Plan multi-step form usage and conversion strategy
+Marketing Hub|Forms & conversion|Starter|Intermediate|2|HS-0240|Define hidden field and source capture strategy for forms
+Marketing Hub|Forms & conversion|Starter|Intermediate|2|HS-0241|Quality-check embedded forms on external pages (up to 3, additional scoped separately)
+Marketing Hub|Personalization|Starter+|Basic|2|HS-0203|Basic personalization tokens
+Marketing Hub|Social media|Starter+|Basic|2|HS-0038|Connect social media accounts (Facebook, Instagram, LinkedIn, YouTube, TikTok, X, Reddit)
+Marketing Hub|Social media|Starter+|Basic|1|HS-0040|Monitor social inbox streams
+Sales Hub|Calling|Starter+|Basic|3|HS-0056|Enable HubSpot calling or third-party calling
+Sales Hub|Calling|Starter+|Basic|2|HS-0057|Record and review calls
+Sales Hub|Calling|Professional / Enterprise|Basic|3|HS-0058|Create call playbooks (up to 3, additional scoped separately)
+Sales Hub|Deal pipeline|Starter+|Intermediate|3|HS-0045|Customize deal pipelines and stages (up to 3, additional scoped separately)
+Sales Hub|Deal pipeline|Starter+|Intermediate|3|HS-0046|Set up pipeline automation (up to 3, additional scoped separately)
+Sales Hub|Email & calendar|Starter+|Intermediate|1|HS-0187|Connect Gmail, Outlook, or other inboxes for email and calendar tracking
+Sales Hub|Email & calendar|Starter+|Intermediate|1|HS-0188|Email health reporting
+Sales Hub|Meetings|Starter+|Basic|2|HS-0053|Create and share scheduling pages
+Sales Hub|Meetings|Starter+|Basic|2|HS-0055|Log meetings from records
+Sales Hub|Sales enablement|Starter+|Basic|1|HS-0048|Install the HubSpot Sales extension in your email client
+Sales Hub|Sales enablement|Starter+|Intermediate|2|HS-0049|Build email templates and snippets (up to 3, additional scoped separately)
+Sales Hub|Sales workspace|Starter+|Basic|2|HS-0059|Customize notifications for lead revisit alerts
+Sales Hub|Sales workspace|Starter+|Basic|1|HS-0060|Basic sales workspace
+Sales Hub|Sequences|Professional / Enterprise|Intermediate|3|HS-0050|Create and manage sequences, including automated follow-ups (manual or agent) (up to 3, additional scoped separately)
+Sales Hub|Sequences|Professional / Enterprise|Intermediate|3|HS-0051|Enroll contacts in sequences
+Service Hub|Chatflows|Starter+|Basic|2|HS-0066|Create live chat and bot flows for support (up to 3, additional scoped separately)
+Service Hub|Conversations|Starter+|Basic|2|HS-0196|Basic chatbot and live chat (up to 3, additional scoped separately)
+Service Hub|Customer feedback|Professional / Enterprise|Intermediate|3|HS-0073|Create and send customer satisfaction or Net Promoter Score surveys (up to 3, additional scoped separately)
+Service Hub|Customer feedback|Professional / Enterprise|Intermediate|3|HS-0074|Build custom surveys (up to 3, additional scoped separately)
+Service Hub|Inbox & help desk|Starter+|Basic|2|HS-0064|Set up conversations inbox and help desk
+Service Hub|Inbox & help desk|Starter+|Intermediate|3|HS-0065|Connect support channels (email, forms, chat, WhatsApp, Messenger)
+Service Hub|Inbox & help desk|Starter+|Intermediate|3|HS-0070|Track conversations and ticket resolution
+Service Hub|Knowledge base|Professional / Enterprise|Intermediate|3|HS-0071|Basic knowledge base configuration
+Service Hub|Knowledge base|Professional / Enterprise|Intermediate|3|HS-0072|Customize knowledge base branding and language
+Service Hub|Ticketing|Professional / Enterprise|Intermediate|3|HS-0068|Automate ticket workflows (up to 3, additional scoped separately)
+Service Hub|Ticketing|Starter+|Intermediate|3|HS-0067|Edit ticket pipelines and statuses (up to 3, additional scoped separately)
+Service Hub|Ticketing|Starter+|Intermediate|5|HS-0069|Build system to assign/reassign tickets across teams
+Service Hub|Ticketing|Starter+|Intermediate|3|HS-0075|Set up dashboards to track support ticket metrics (up to 3, additional scoped separately)
 `;
 
 window.HUB_BLURBS = {
